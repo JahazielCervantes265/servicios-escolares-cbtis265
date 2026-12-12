@@ -381,7 +381,11 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
     }
 
     // --- FLUJO CAPTURA ÚNICA Y LLENADO ESPEJO PDF ANEXO A ---
-    const RUTA_PDF_ANEXO_A = "./anexo-a-1ero.pdf";
+    const RUTAS_PDF_POR_SEMESTRE = {
+      "1": "./anexo-a-1ero.pdf",
+      "3": "./anexo-a-3ero.pdf",
+      "5": "./anexo-a-5to.pdf"
+    };
 
     const MAPA_CAMPOS_PDF = {
       sem: ["SEM", "SEM_2"],
@@ -454,10 +458,17 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
       }, 180);
     }
 
+    function obtenerRutaPdfPorSemestre(semestre) {
+      return RUTAS_PDF_POR_SEMESTRE[String(semestre)] || "./anexo-a-1ero.pdf";
+    }
+
     async function generarYDescargarPdfAnexoA(datos) {
-      const resp = await fetch(RUTA_PDF_ANEXO_A);
+      const rutaPdf = obtenerRutaPdfPorSemestre(datos.sem);
+      const resp = await fetch(rutaPdf);
       if (!resp.ok) {
-        throw new Error(`No se pudo cargar el PDF (${resp.status}). Verifica que anexo-a-1ero.pdf esté en GitHub.`);
+        throw new Error(
+          `No se pudo cargar el PDF (${rutaPdf}, estado ${resp.status}). Verifica que el archivo esté subido en GitHub.`
+        );
       }
       const pdfBytes = await resp.arrayBuffer();
       const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
@@ -487,7 +498,7 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
 
       const enlace = document.createElement("a");
       enlace.href = urlBlob;
-      enlace.download = `Anexo_A_${nombreLimpio}.pdf`;
+      enlace.download = `Anexo_A_${datos.sem}ero_${nombreLimpio}.pdf`;
       document.body.appendChild(enlace);
       enlace.click();
       enlace.remove();
@@ -497,10 +508,11 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
 
     function mostrarBotonDescargaPdf(datos) {
       ultimoDatosPdf = { ...datos };
+      const archivoDestino = obtenerRutaPdfPorSemestre(datos.sem).replace("./", "");
       const div = document.createElement("div");
       div.className = "msg bot";
       div.innerHTML =
-        `¡Listo! Tus datos quedaron listos para ambas mitades de la solicitud:<br>` +
+        `¡Listo! Tus datos quedaron listos para ambas mitades del formato (<strong>${archivoDestino}</strong>):<br>` +
         `• <strong>Semestre / Grupo:</strong> ${datos.sem} · ${datos.grupo}<br>` +
         `• <strong>Especialidad:</strong> ${datos.especialidad}<br>` +
         `• <strong>Nombre (apellidos primero):</strong> ${datos.nombreAlumno}<br>` +
@@ -630,8 +642,7 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
 
       _handleUserQueryOriginal(clean);
     };
-    // --- FIN FLUJO ANEXO A ---
-    slotSelect.addEventListener("change", () => {
+    // --- FIN FLUJO ANEXO A ---    slotSelect.addEventListener("change", () => {
       if (!slotSelect.value) return;
       addMessage(`Mi turno: ${slotSelect.value}`, "user");
       setTimeout(() => {
