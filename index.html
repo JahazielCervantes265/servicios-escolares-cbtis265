@@ -387,28 +387,77 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
       telefono: ["NUM DE TEL DEL ALUMNO", "NUM DE TEL DEL ALUMNO_2"]
     };
 
-    const PREGUNTAS_ANEXO_A = [
-      { key: "sem", texto: "1/6 · Escribe tu SEMESTRE (ej. 1° o Primero):" },
-      { key: "grupo", texto: "2/6 · Escribe tu GRUPO (ej. A, B, C, D, E, F o G):" },
-      { key: "especialidad", texto: "3/6 · Escribe tu ESPECIALIDAD (ej. Programación, ARH o Prep. de Alim. y Beb.):" },
-      {
-        key: "nombreAlumno",
-        texto: "4/6 · Escribe el NOMBRE DEL ALUMNO(A) iniciando por Apellido Paterno, Apellido Materno y Nombre(s) (ej. López García Sofía):"
-      },
-      { key: "numControl", texto: "5/6 · Escribe tu NÚM. DE CONTROL:" },
-      { key: "telefono", texto: "6/6 · Escribe tu NÚM. DE TEL. DEL ALUMNO:" }
+    const ESPECIALIDADES_3_5 = [
+      "ADMINISTRACION DE RECURSOS HUMANOS",
+      "PROGRAMACIÓN",
+      "ALIMENTOS Y BEBIDAS"
     ];
 
-    let estadoAnexoA = { activo: false, paso: 0, datos: {} };
+    let estadoAnexoA = {
+      activo: false,
+      paso: null,
+      datos: {}
+    };
     let ultimoDatosPdf = null;
 
-    function iniciarCapturaAnexoA() {
-      estadoAnexoA = { activo: true, paso: 0, datos: {} };
-      addMessage(
-        "Te pediré tus datos una sola vez y se llenarán en ambas partes del formato PDF (arriba y abajo) para cuando se corte a la mitad. Dejaremos vacíos Docente, Fecha y Horario para llenarlos a mano según tableros y programación del 18/DIC/2026.",
-        "bot"
+    function interpretarSemestre(texto) {
+      const n = normalize(texto).trim();
+      if (n === "1" || n === "1°" || n === "1o" || n === "primero" || n === "1er") {
+        return "1";
+      }
+      if (n === "3" || n === "3°" || n === "3o" || n === "tercero" || n === "3er") {
+        return "3";
+      }
+      if (n === "5" || n === "5°" || n === "5o" || n === "quinto" || n === "5to") {
+        return "5";
+      }
+      return null;
+    }
+
+    function interpretarEspecialidad(texto) {
+      const n = normalize(texto).trim();
+      if (n.includes("recursos humanos") || n.includes("arh") || n.includes("administracion")) {
+        return "ADMINISTRACION DE RECURSOS HUMANOS";
+      }
+      if (n.includes("programacion") || n.includes("programación")) {
+        return "PROGRAMACIÓN";
+      }
+      if (n.includes("alimentos") || n.includes("bebidas") || n.includes("prep")) {
+        return "ALIMENTOS Y BEBIDAS";
+      }
+      return null;
+    }
+
+    function mensajePasoEspecialidad(semestre) {
+      return (
+        `3/6 · Escribe tu especialidad (semestre ${semestre}). Elige una de estas 3 opciones:\n` +
+        "• ADMINISTRACION DE RECURSOS HUMANOS\n" +
+        "• PROGRAMACIÓN\n" +
+        "• ALIMENTOS Y BEBIDAS"
       );
-      setTimeout(() => addMessage(PREGUNTAS_ANEXO_A[0].texto, "bot"), 180);
+    }
+
+    function mensajePaso4() {
+      return "4/6 · Escribe tu nombre completo empezando por apellidos (ej. López García Sofía):";
+    }
+
+    function mensajePaso5() {
+      return "5/6 · Escribe tu número de control. Puedes obtenerlo o encontrarlo en tu boleta de calificaciones finales:";
+    }
+
+    function mensajePaso6() {
+      return "6/6 · Escribe tu número de teléfono del alumno. Si el alumno no tuviera número de celular, pon el de algún tutor que esté en contacto con el alumno:";
+    }
+
+    function iniciarCapturaAnexoA() {
+      estadoAnexoA = { activo: true, paso: "sem", datos: {} };
+      addMessage("Te pedire tus datos para ayudarte a llenar tu solicitud de exámen extraordinario", "bot");
+      setTimeout(() => {
+        addMessage(
+          "1/6 · Escribe tu semestre (1, 3 o 5; los únicos semestres válidos son 1 primero, 3 tercero y 5 quinto):",
+          "bot"
+        );
+      }, 180);
     }
 
     async function generarYDescargarPdfAnexoA(datos) {
@@ -444,7 +493,7 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
 
       const enlace = document.createElement("a");
       enlace.href = urlBlob;
-      enlace.download = `Anexo_A_1ero_${nombreLimpio}.pdf`;
+      enlace.download = `Anexo_A_${nombreLimpio}.pdf`;
       document.body.appendChild(enlace);
       enlace.click();
       enlace.remove();
@@ -457,9 +506,10 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
       const div = document.createElement("div");
       div.className = "msg bot";
       div.innerHTML =
-        `¡Listo! Capturé tus datos una vez y los preparé para ambas mitades de la solicitud:<br>` +
-        `• <strong>Semestre / Grupo / Especialidad:</strong> ${datos.sem} · ${datos.grupo} · ${datos.especialidad}<br>` +
-        `• <strong>Alumno(a):</strong> ${datos.nombreAlumno}<br>` +
+        `¡Listo! Tus datos quedaron listos para ambas mitades de la solicitud:<br>` +
+        `• <strong>Semestre / Grupo:</strong> ${datos.sem} · ${datos.grupo}<br>` +
+        `• <strong>Especialidad:</strong> ${datos.especialidad}<br>` +
+        `• <strong>Nombre (apellidos primero):</strong> ${datos.nombreAlumno}<br>` +
         `• <strong>No. de control / Teléfono:</strong> ${datos.numControl} · ${datos.telefono}<br>` +
         `<button type="button" class="print-btn" id="btnDescargarPdfAnexoA">Descargar PDF requisitado</button>`;
       chatMessages.appendChild(div);
@@ -488,19 +538,81 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
 
       if (estadoAnexoA.activo) {
         addMessage(clean, "user");
-        const pasoActual = PREGUNTAS_ANEXO_A[estadoAnexoA.paso];
-        estadoAnexoA.datos[pasoActual.key] = clean;
-        estadoAnexoA.paso++;
 
-        if (estadoAnexoA.paso < PREGUNTAS_ANEXO_A.length) {
-          const siguienteTexto = PREGUNTAS_ANEXO_A[estadoAnexoA.paso].texto;
-          setTimeout(() => addMessage(siguienteTexto, "bot"), 180);
-        } else {
-          const completados = { ...estadoAnexoA.datos };
-          estadoAnexoA = { activo: false, paso: 0, datos: {} };
-          setTimeout(() => mostrarBotonDescargaPdf(completados), 180);
+        if (estadoAnexoA.paso === "sem") {
+          const semValido = interpretarSemestre(clean);
+          if (!semValido) {
+            setTimeout(() => {
+              addMessage(
+                "Semestre no válido. Escribe únicamente 1, 3 o 5 (los únicos semestres válidos son 1 primero, 3 tercero y 5 quinto):",
+                "bot"
+              );
+            }, 180);
+            return;
+          }
+          estadoAnexoA.datos.sem = semValido;
+          estadoAnexoA.paso = "grupo";
+          setTimeout(() => addMessage("2/6 · Escribe tu grupo:", "bot"), 180);
+          return;
         }
-        return;
+
+        if (estadoAnexoA.paso === "grupo") {
+          estadoAnexoA.datos.grupo = clean.toUpperCase();
+          if (estadoAnexoA.datos.sem === "1") {
+            estadoAnexoA.datos.especialidad = "COMPONENTE DE FORMACIÓN FUNDAMENTAL";
+            estadoAnexoA.paso = "nombre";
+            setTimeout(() => {
+              addMessage(
+                "3/6 · Por ser de 1er semestre, se asigna automáticamente: COMPONENTE DE FORMACIÓN FUNDAMENTAL.",
+                "bot"
+              );
+              setTimeout(() => addMessage(mensajePaso4(), "bot"), 180);
+            }, 180);
+          } else {
+            estadoAnexoA.paso = "especialidad";
+            setTimeout(() => addMessage(mensajePasoEspecialidad(estadoAnexoA.datos.sem), "bot"), 180);
+          }
+          return;
+        }
+
+        if (estadoAnexoA.paso === "especialidad") {
+          const espValida = interpretarEspecialidad(clean);
+          if (!espValida) {
+            setTimeout(() => {
+              addMessage(
+                `Opción no válida. ${mensajePasoEspecialidad(estadoAnexoA.datos.sem)}`,
+                "bot"
+              );
+            }, 180);
+            return;
+          }
+          estadoAnexoA.datos.especialidad = espValida;
+          estadoAnexoA.paso = "nombre";
+          setTimeout(() => addMessage(mensajePaso4(), "bot"), 180);
+          return;
+        }
+
+        if (estadoAnexoA.paso === "nombre") {
+          estadoAnexoA.datos.nombreAlumno = clean;
+          estadoAnexoA.paso = "control";
+          setTimeout(() => addMessage(mensajePaso5(), "bot"), 180);
+          return;
+        }
+
+        if (estadoAnexoA.paso === "control") {
+          estadoAnexoA.datos.numControl = clean;
+          estadoAnexoA.paso = "telefono";
+          setTimeout(() => addMessage(mensajePaso6(), "bot"), 180);
+          return;
+        }
+
+        if (estadoAnexoA.paso === "telefono") {
+          estadoAnexoA.datos.telefono = clean;
+          const completados = { ...estadoAnexoA.datos };
+          estadoAnexoA = { activo: false, paso: null, datos: {} };
+          setTimeout(() => mostrarBotonDescargaPdf(completados), 180);
+          return;
+        }
       }
 
       const norm = normalize(clean);
@@ -518,7 +630,6 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
       _handleUserQueryOriginal(clean);
     };
     // --- FIN FLUJO ANEXO A ---
-
     slotSelect.addEventListener("change", () => {
       if (!slotSelect.value) return;
       addMessage(`Mi turno: ${slotSelect.value}`, "user");
