@@ -1,365 +1,349 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2299.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistente Servicios Escolares CBTis 265 — Extraordinarios</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #691c32;
+      --primary-dark: #4a1222;
+      --accent: #bc955c;
+      --text: #1f2937;
+      --bot-bubble: #eef1f5;
+      --user-bubble: #691c32;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .chat-container {
+      width: 100%;
+      max-width: 740px;
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 90vh;
+      max-height: 800px;
+    }
+    .chat-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .chat-header h1 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    .chat-header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+    .schedule-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #fdf8ef;
+      border-bottom: 1px solid #e8dec8;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .schedule-bar select {
+      padding: 6px 10px;
+      border: 1px solid #cbb994;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    .quick-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #fafafa;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .chip {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 86%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      line-height: 1.45;
+      font-size: 0.92rem;
+      white-space: pre-line;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--bot-bubble);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--user-bubble);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-input {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid #e5e7eb;
+      background: #fff;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 11px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .chat-input input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .chat-input button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chat-input button:hover {
+      background: var(--primary-dark);
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="es"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Asistente Servicios Escolares CBTis 265 — Extraordinarios&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--bg: #f4f6f9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--card: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--primary: #691c32;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--primary-dark: #4a1222;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--accent: #bc955c;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text: #1f2937;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--bot-bubble: #eef1f5;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--user-bubble: #691c32;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chat-container {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 740px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 10px 30px rgba(0,0,0,0.08);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 90vh;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-height: 800px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chat-header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--primary);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 4px solid var(--accent);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chat-header h1 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chat-header p {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 4px 0 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.92;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.schedule-bar {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fdf8ef;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid #e8dec8;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.82rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.schedule-bar select {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #cbb994;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.82rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.quick-topics {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fafafa;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid #e5e7eb;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chip {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #d1d5db;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.15s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chip:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: var(--primary);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--primary);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chat-messages {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex: 1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow-y: auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.msg {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 86%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.45;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.92rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>white-space: pre-line;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.msg.bot {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-self: flex-start;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--bot-bubble);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom-left-radius: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.msg.user {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-self: flex-end;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--user-bubble);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom-right-radius: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chat-input {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-top: 1px solid #e5e7eb;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chat-input input {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex: 1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 11px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #d1d5db;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chat-input input:focus {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>outline: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: var(--primary);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chat-input button {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--primary);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chat-input button:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--primary-dark);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="chat-container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="chat-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Servicios Escolares CBTis 265 — Trámite de Extraordinarios&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Semestre Agosto 2026 – Enero 2027 · Pago 17/DIC/2026 · Trámite viernes 18/DIC/2026&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="schedule-bar"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;strong&gt;Consultar mi turno (18/DIC/2026):&lt;/strong&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;select id="slotSelect" aria-label="Selecciona tu semestre, especialidad y grupo"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value=""&gt;Elige tu semestre / especialidad / grupo...&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="1° | ARH | Grupos A, B, C — Viernes 18/DIC/2026 a las 7:30 am"&gt;1° · ARH (A, B, C) — 7:30 am&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="1° | Programación | Grupos D, E — Viernes 18/DIC/2026 a las 7:50 am"&gt;1° · Programación (D, E) — 7:50 am&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="1° | Prep. de Alim. y Beb. | Grupos F, G — Viernes 18/DIC/2026 a las 8:10 am"&gt;1° · Prep. de Alim. y Beb. (F, G) — 8:10 am&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="3° | ARH | Grupos A, B, C — Viernes 18/DIC/2026 a las 8:30 am"&gt;3° · ARH (A, B, C) — 8:30 am&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="3° | Programación | Grupos A, B — Viernes 18/DIC/2026 a las 8:50 am"&gt;3° · Programación (A, B) — 8:50 am&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="3° | Prep. de Alim. y Beb. | Grupos A, B — Viernes 18/DIC/2026 a las 9:10 am"&gt;3° · Prep. de Alim. y Beb. (A, B) — 9:10 am&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="5° | ARH | Grupos A, B, C — Viernes 18/DIC/2026 a las 9:30 am"&gt;5° · ARH (A, B, C) — 9:30 am&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="5° | Programación | Grupos A, B — Viernes 18/DIC/2026 a las 9:50 am"&gt;5° · Programación (A, B) — 9:50 am&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="5° | Prep. de Alim. y Beb. | Grupos A, B — Viernes 18/DIC/2026 a las 10:10 am"&gt;5° · Prep. de Alim. y Beb. (A, B) — 10:10 am&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/select&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="quick-topics" id="quickTopics"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="chip" data-q="fechas pago 17 y tramite viernes 18 de diciembre"&gt;Fechas (17 y 18 dic)&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="chip" data-q="materias NA o NP y limite de 3"&gt;Materias NA / NP&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="chip" data-q="pago e5cinco en bancomer o banamex antes de las 11"&gt;Pago e5cinco&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="chip" data-q="documentos solicitud anexo a boleta contraloria tableros"&gt;Documentos y Anexo A&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="chip" data-q="todos los horarios del 18 de diciembre"&gt;Todos los horarios&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="chip" data-q="aclaracion de dudas control escolar enero"&gt;Aclaración de dudas&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="chat-messages" id="chatMessages"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;form class="chat-input" id="chatForm"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;input</p>
-<p class="p1"><span class="Apple-converted-space">        </span>type="text"</p>
-<p class="p1"><span class="Apple-converted-space">        </span>id="userInput"</p>
-<p class="p1"><span class="Apple-converted-space">        </span>placeholder="Escribe tu duda (ej. ¿cuándo pago?, ¿qué llevo a control escolar?)"</p>
-<p class="p1"><span class="Apple-converted-space">        </span>autocomplete="off"</p>
-<p class="p1"><span class="Apple-converted-space">        </span>required</p>
-<p class="p1"><span class="Apple-converted-space">      </span>/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button type="submit"&gt;Enviar&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/form&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const KNOWLEDGE_BASE = [</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{</p>
-<p class="p1"><span class="Apple-converted-space">        </span>keywords: ["fecha", "fechas", "17", "18", "viernes", "diciembre", "cuando", "orden", "boleta"],</p>
-<p class="p1"><span class="Apple-converted-space">        </span>answer:</p>
-<p class="p1">`🗓️ Fechas del proceso (Semestre Agosto 2026 – Enero 2027):</p>
-<p class="p1">• 17 de diciembre de 2026: Entrega de boletas de calificaciones finales originales. Debes realizar el pago el MISMO DÍA (17 de diciembre) después de recibir tu boleta.</p>
-<p class="p1">• Viernes 18 de diciembre de 2026: Trámite en Control Escolar y Contraloría según tu horario asignado.</p>
-<p class="p1">*Es obligatorio haber realizado el pago en los bancos indicados antes del trámite.*`</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{</p>
-<p class="p1"><span class="Apple-converted-space">        </span>keywords: ["na", "np", "recursamiento", "cuantas", "materias", "asignaturas", "5", "cinco", "3", "tres"],</p>
-<p class="p1"><span class="Apple-converted-space">        </span>answer:</p>
-<p class="p1">`📌 Asignaturas permitidas (NA vs NP):</p>
-<p class="p1">• Puedes solicitar 1, 2 o 3 exámenes extraordinarios de asignaturas NO acreditadas con tipo NA cursadas en el presente semestre.</p>
-<p class="p1">• Las asignaturas NO acreditadas con NP se regularizan mediante Recursamiento Semestral.</p>
-<p class="p1">• Si tienes 5 o más asignaturas no acreditadas, acude a Control Escolar ANTES de realizar el pago.`</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{</p>
-<p class="p1"><span class="Apple-converted-space">        </span>keywords: ["pago", "e5cinco", "e5", "banco", "bancomer", "banamex", "hoja de ayuda", "17", "11:00", "11"],</p>
-<p class="p1"><span class="Apple-converted-space">        </span>answer:</p>
-<p class="p1">`💳 Pago de derechos (formato e5cinco — 17 de diciembre de 2026):</p>
-<p class="p1">1. Entra a: http://www.sep.gob.mx/work/appsite/e5_ene12/dpa/hojaayuda.html?institucion=dgeti</p>
-<p class="p1">2. Selecciona "Persona Física" y anota tus datos (CURP, nombre y apellidos).</p>
-<p class="p1">3. Selecciona "Exámenes extraordinarios por materia en educación media superior".</p>
-<p class="p1">4. Escribe 1, 2 o 3 según la cantidad de exámenes, da clic en "TOTAL A PAGAR" e imprime la Hoja de Ayuda.</p>
-<p class="p1">5. Realiza el pago el mismo día de la entrega de boletas (17 de diciembre) en cualquier Bancomer o Banamex presentando la Hoja de Ayuda impresa, de preferencia antes de las 11:00 horas.`</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{</p>
-<p class="p1"><span class="Apple-converted-space">        </span>keywords: ["documentos", "solicitud", "anexo a", "boleta", "contraloria", "uniforme", "credencial", "lapicero", "digital", "tableros", "11 de diciembre"],</p>
-<p class="p1"><span class="Apple-converted-space">        </span>answer:</p>
-<p class="p1">`📄 Documentos y requisitos (viernes 18 de diciembre de 2026):</p>
-<p class="p1">Presenta tu credencial del plantel y porta el uniforme completo:</p>
-<p class="p1">• En Contraloría: Comprobante de pago (realizado el 17 de diciembre el mismo día de la entrega de boletas).</p>
-<p class="p1">• En Control Escolar:</p>
-<p class="p1"><span class="Apple-converted-space">  </span>1) Solicitud de Examen Extraordinario (Anexo A): requisita DE MANERA DIGITAL tus datos personales (iniciando por apellido paterno) en los dos recuadros. Deja vacíos docente, fecha y horario; esa información estará disponible en los tableros del plantel el 11 de diciembre de 2026 y se llena con lapicero al momento del trámite el viernes 18 de diciembre de acuerdo con la programación.</p>
-<p class="p1"><span class="Apple-converted-space">  </span>2) Boleta de calificaciones finales original (entregada el 17 de diciembre de 2026).`</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{</p>
-<p class="p1"><span class="Apple-converted-space">        </span>keywords: ["horario", "horarios", "18/dic/2026", "grupo", "semestre", "especialidad", "programacion", "arh", "alimentos", "todos"],</p>
-<p class="p1"><span class="Apple-converted-space">        </span>answer:</p>
-<p class="p1">`⏰ Programación para el trámite — Viernes 18/DIC/2026 (sin cambios de fecha):</p>
-<p class="p1">• 1° · ARH (A, B, C): 7:30 am</p>
-<p class="p1">• 1° · Programación (D, E): 7:50 am</p>
-<p class="p1">• 1° · Prep. de Alim. y Beb. (F, G): 8:10 am</p>
-<p class="p1">• 3° · ARH (A, B, C): 8:30 am</p>
-<p class="p1">• 3° · Programación (A, B): 8:50 am</p>
-<p class="p1">• 3° · Prep. de Alim. y Beb. (A, B): 9:10 am</p>
-<p class="p1">• 5° · ARH (A, B, C): 9:30 am</p>
-<p class="p1">• 5° · Programación (A, B): 9:50 am</p>
-<p class="p1">• 5° · Prep. de Alim. y Beb. (A, B): 10:10 am`</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{</p>
-<p class="p1"><span class="Apple-converted-space">        </span>keywords: ["duda", "dudas", "aclaracion", "enero", "14", "15", "control escolar"],</p>
-<p class="p1"><span class="Apple-converted-space">        </span>answer:</p>
-<p class="p1">`ℹ️ Aclaración de dudas:</p>
-<p class="p1">Preséntate en la Oficina de Control Escolar los días 14 y 15 de enero, de 8:00 a 10:00 horas.`</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>const chatMessages = document.getElementById("chatMessages");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const chatForm = document.getElementById("chatForm");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const userInput = document.getElementById("userInput");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const quickTopics = document.getElementById("quickTopics");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const slotSelect = document.getElementById("slotSelect");</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function normalize(text) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return text</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.toLowerCase()</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.normalize("NFD")</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.replace(/[\u0300-\u036f]/g, "");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function addMessage(text, sender) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const div = document.createElement("div");</p>
-<p class="p1"><span class="Apple-converted-space">      </span>div.className = `msg ${sender}`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>div.textContent = text;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>chatMessages.appendChild(div);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>chatMessages.scrollTop = chatMessages.scrollHeight;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function getReply(query) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const q = normalize(query);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>let bestMatch = null;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>let bestScore = 0;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>for (const item of KNOWLEDGE_BASE) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>let score = 0;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>for (const kw of item.keywords) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>if (q.includes(normalize(kw))) score++;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (score &gt; bestScore) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>bestScore = score;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>bestMatch = item;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (bestMatch &amp;&amp; bestScore &gt; 0) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return bestMatch.answer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>return (</p>
-<p class="p1"><span class="Apple-converted-space">        </span>"No encontré una coincidencia exacta. Puedes consultar:\n" +</p>
-<p class="p1"><span class="Apple-converted-space">        </span>"• Fechas: pago el 17/DIC/2026 y trámite el viernes 18/DIC/2026\n" +</p>
-<p class="p1"><span class="Apple-converted-space">        </span>"• Materias NA o NP / límite de 3 exámenes\n" +</p>
-<p class="p1"><span class="Apple-converted-space">        </span>"• Pago e5cinco en Bancomer o Banamex (de preferencia antes de las 11:00 h)\n" +</p>
-<p class="p1"><span class="Apple-converted-space">        </span>"• Solicitud Anexo A, boleta original, credencial y uniforme\n" +</p>
-<p class="p1"><span class="Apple-converted-space">        </span>"• Horarios del viernes 18 de diciembre o aclaración de dudas"</p>
-<p class="p1"><span class="Apple-converted-space">      </span>);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function handleUserQuery(text) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const clean = text.trim();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!clean) return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>addMessage(clean, "user");</p>
-<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; addMessage(getReply(clean), "bot"), 180);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>slotSelect.addEventListener("change", () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!slotSelect.value) return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>addMessage(`Mi turno: ${slotSelect.value}`, "user");</p>
-<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>addMessage(</p>
-<p class="p1"><span class="Apple-converted-space">          </span>`⏰ Tu programación asignada es:\n${slotSelect.value}\n\nRecuerda: realiza tu pago en Bancomer o Banamex el 17 de diciembre tras recibir tu boleta y acude el viernes 18 de diciembre con uniforme completo, credencial, comprobante de pago (Contraloría), Anexo A y boleta original (Control Escolar).`,</p>
-<p class="p1"><span class="Apple-converted-space">          </span>"bot"</p>
-<p class="p1"><span class="Apple-converted-space">        </span>);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}, 180);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>chatForm.addEventListener("submit", (e) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>handleUserQuery(userInput.value);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>userInput.value = "";</p>
-<p class="p1"><span class="Apple-converted-space">      </span>userInput.focus();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>quickTopics.addEventListener("click", (e) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (e.target.classList.contains("chip")) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>handleUserQuery(e.target.dataset.q);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>addMessage(</p>
-<p class="p1"><span class="Apple-converted-space">      </span>"¡Hola! Soy el asistente de Servicios Escolares del CBTis 265 para el trámite de Exámenes Extraordinarios (Semestre Agosto 2026 – Enero 2027). El pago es el 17 de diciembre tras recibir tu boleta y el trámite es el viernes 18 de diciembre. ¿En qué te ayudo?",</p>
-<p class="p1"><span class="Apple-converted-space">      </span>"bot"</p>
-<p class="p1"><span class="Apple-converted-space">    </span>);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+  <div class="chat-container">
+    <div class="chat-header">
+      <h1>Servicios Escolares CBTis 265 — Trámite de Extraordinarios</h1>
+      <p>Semestre Agosto 2026 – Enero 2027 · Pago 17/DIC/2026 · Trámite viernes 18/DIC/2026</p>
+    </div>
+
+    <div class="schedule-bar">
+      <strong>Consultar mi turno (18/DIC/2026):</strong>
+      <select id="slotSelect" aria-label="Selecciona tu semestre, especialidad y grupo">
+        <option value="">Elige tu semestre / especialidad / grupo...</option>
+        <option value="1° | ARH | Grupos A, B, C — Viernes 18/DIC/2026 a las 7:30 am">1° · ARH (A, B, C) — 7:30 am</option>
+        <option value="1° | Programación | Grupos D, E — Viernes 18/DIC/2026 a las 7:50 am">1° · Programación (D, E) — 7:50 am</option>
+        <option value="1° | Prep. de Alim. y Beb. | Grupos F, G — Viernes 18/DIC/2026 a las 8:10 am">1° · Prep. de Alim. y Beb. (F, G) — 8:10 am</option>
+        <option value="3° | ARH | Grupos A, B, C — Viernes 18/DIC/2026 a las 8:30 am">3° · ARH (A, B, C) — 8:30 am</option>
+        <option value="3° | Programación | Grupos A, B — Viernes 18/DIC/2026 a las 8:50 am">3° · Programación (A, B) — 8:50 am</option>
+        <option value="3° | Prep. de Alim. y Beb. | Grupos A, B — Viernes 18/DIC/2026 a las 9:10 am">3° · Prep. de Alim. y Beb. (A, B) — 9:10 am</option>
+        <option value="5° | ARH | Grupos A, B, C — Viernes 18/DIC/2026 a las 9:30 am">5° · ARH (A, B, C) — 9:30 am</option>
+        <option value="5° | Programación | Grupos A, B — Viernes 18/DIC/2026 a las 9:50 am">5° · Programación (A, B) — 9:50 am</option>
+        <option value="5° | Prep. de Alim. y Beb. | Grupos A, B — Viernes 18/DIC/2026 a las 10:10 am">5° · Prep. de Alim. y Beb. (A, B) — 10:10 am</option>
+      </select>
+    </div>
+
+    <div class="quick-topics" id="quickTopics">
+      <button class="chip" data-q="fechas pago 17 y tramite viernes 18 de diciembre">Fechas (17 y 18 dic)</button>
+      <button class="chip" data-q="materias NA o NP y limite de 3">Materias NA / NP</button>
+      <button class="chip" data-q="pago e5cinco en bancomer o banamex antes de las 11">Pago e5cinco</button>
+      <button class="chip" data-q="documentos solicitud anexo a boleta contraloria tableros">Documentos y Anexo A</button>
+      <button class="chip" data-q="todos los horarios del 18 de diciembre">Todos los horarios</button>
+      <button class="chip" data-q="aclaracion de dudas control escolar enero">Aclaración de dudas</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <form class="chat-input" id="chatForm">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Escribe tu duda (ej. ¿cuándo pago?, ¿qué llevo a control escolar?)"
+        autocomplete="off"
+        required
+      />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <script>
+    const KNOWLEDGE_BASE = [
+      {
+        keywords: ["fecha", "fechas", "17", "18", "viernes", "diciembre", "cuando", "orden", "boleta"],
+        answer:
+`🗓️ Fechas del proceso (Semestre Agosto 2026 – Enero 2027):
+• 17 de diciembre de 2026: Entrega de boletas de calificaciones finales originales. Debes realizar el pago el MISMO DÍA (17 de diciembre) después de recibir tu boleta.
+• Viernes 18 de diciembre de 2026: Trámite en Control Escolar y Contraloría según tu horario asignado.
+*Es obligatorio haber realizado el pago en los bancos indicados antes del trámite.*`
+      },
+      {
+        keywords: ["na", "np", "recursamiento", "cuantas", "materias", "asignaturas", "5", "cinco", "3", "tres"],
+        answer:
+`📌 Asignaturas permitidas (NA vs NP):
+• Puedes solicitar 1, 2 o 3 exámenes extraordinarios de asignaturas NO acreditadas con tipo NA cursadas en el presente semestre.
+• Las asignaturas NO acreditadas con NP se regularizan mediante Recursamiento Semestral.
+• Si tienes 5 o más asignaturas no acreditadas, acude a Control Escolar ANTES de realizar el pago.`
+      },
+      {
+        keywords: ["pago", "e5cinco", "e5", "banco", "bancomer", "banamex", "hoja de ayuda", "17", "11:00", "11"],
+        answer:
+`💳 Pago de derechos (formato e5cinco — 17 de diciembre de 2026):
+1. Entra a: http://www.sep.gob.mx/work/appsite/e5_ene12/dpa/hojaayuda.html?institucion=dgeti
+2. Selecciona "Persona Física" y anota tus datos (CURP, nombre y apellidos).
+3. Selecciona "Exámenes extraordinarios por materia en educación media superior".
+4. Escribe 1, 2 o 3 según la cantidad de exámenes, da clic en "TOTAL A PAGAR" e imprime la Hoja de Ayuda.
+5. Realiza el pago el mismo día de la entrega de boletas (17 de diciembre) en cualquier Bancomer o Banamex presentando la Hoja de Ayuda impresa, de preferencia antes de las 11:00 horas.`
+      },
+      {
+        keywords: ["documentos", "solicitud", "anexo a", "boleta", "contraloria", "uniforme", "credencial", "lapicero", "digital", "tableros", "11 de diciembre"],
+        answer:
+`📄 Documentos y requisitos (viernes 18 de diciembre de 2026):
+Presenta tu credencial del plantel y porta el uniforme completo:
+• En Contraloría: Comprobante de pago (realizado el 17 de diciembre el mismo día de la entrega de boletas).
+• En Control Escolar:
+  1) Solicitud de Examen Extraordinario (Anexo A): requisita DE MANERA DIGITAL tus datos personales (iniciando por apellido paterno) en los dos recuadros. Deja vacíos docente, fecha y horario; esa información estará disponible en los tableros del plantel el 11 de diciembre de 2026 y se llena con lapicero al momento del trámite el viernes 18 de diciembre de acuerdo con la programación.
+  2) Boleta de calificaciones finales original (entregada el 17 de diciembre de 2026).`
+      },
+      {
+        keywords: ["horario", "horarios", "18/dic/2026", "grupo", "semestre", "especialidad", "programacion", "arh", "alimentos", "todos"],
+        answer:
+`⏰ Programación para el trámite — Viernes 18/DIC/2026 (sin cambios de fecha):
+• 1° · ARH (A, B, C): 7:30 am
+• 1° · Programación (D, E): 7:50 am
+• 1° · Prep. de Alim. y Beb. (F, G): 8:10 am
+• 3° · ARH (A, B, C): 8:30 am
+• 3° · Programación (A, B): 8:50 am
+• 3° · Prep. de Alim. y Beb. (A, B): 9:10 am
+• 5° · ARH (A, B, C): 9:30 am
+• 5° · Programación (A, B): 9:50 am
+• 5° · Prep. de Alim. y Beb. (A, B): 10:10 am`
+      },
+      {
+        keywords: ["duda", "dudas", "aclaracion", "enero", "14", "15", "control escolar"],
+        answer:
+`ℹ️ Aclaración de dudas:
+Preséntate en la Oficina de Control Escolar los días 14 y 15 de enero, de 8:00 a 10:00 horas.`
+      }
+    ];
+
+    const chatMessages = document.getElementById("chatMessages");
+    const chatForm = document.getElementById("chatForm");
+    const userInput = document.getElementById("userInput");
+    const quickTopics = document.getElementById("quickTopics");
+    const slotSelect = document.getElementById("slotSelect");
+
+    function normalize(text) {
+      return text
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function addMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getReply(query) {
+      const q = normalize(query);
+      let bestMatch = null;
+      let bestScore = 0;
+
+      for (const item of KNOWLEDGE_BASE) {
+        let score = 0;
+        for (const kw of item.keywords) {
+          if (q.includes(normalize(kw))) score++;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestMatch = item;
+        }
+      }
+
+      if (bestMatch && bestScore > 0) {
+        return bestMatch.answer;
+      }
+
+      return (
+        "No encontré una coincidencia exacta. Puedes consultar:\n" +
+        "• Fechas: pago el 17/DIC/2026 y trámite el viernes 18/DIC/2026\n" +
+        "• Materias NA o NP / límite de 3 exámenes\n" +
+        "• Pago e5cinco en Bancomer o Banamex (de preferencia antes de las 11:00 h)\n" +
+        "• Solicitud Anexo A, boleta original, credencial y uniforme\n" +
+        "• Horarios del viernes 18 de diciembre o aclaración de dudas"
+      );
+    }
+
+    function handleUserQuery(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      addMessage(clean, "user");
+      setTimeout(() => addMessage(getReply(clean), "bot"), 180);
+    }
+
+    slotSelect.addEventListener("change", () => {
+      if (!slotSelect.value) return;
+      addMessage(`Mi turno: ${slotSelect.value}`, "user");
+      setTimeout(() => {
+        addMessage(
+          `⏰ Tu programación asignada es:\n${slotSelect.value}\n\nRecuerda: realiza tu pago en Bancomer o Banamex el 17 de diciembre tras recibir tu boleta y acude el viernes 18 de diciembre con uniforme completo, credencial, comprobante de pago (Contraloría), Anexo A y boleta original (Control Escolar).`,
+          "bot"
+        );
+      }, 180);
+    });
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleUserQuery(userInput.value);
+      userInput.value = "";
+      userInput.focus();
+    });
+
+    quickTopics.addEventListener("click", (e) => {
+      if (e.target.classList.contains("chip")) {
+        handleUserQuery(e.target.dataset.q);
+      }
+    });
+
+    addMessage(
+      "¡Hola! Soy el asistente de Servicios Escolares del CBTis 265 para el trámite de Exámenes Extraordinarios (Semestre Agosto 2026 – Enero 2027). El pago es el 17 de diciembre tras recibir tu boleta y el trámite es el viernes 18 de diciembre. ¿En qué te ayudo?",
+      "bot"
+    );
+  </script>
 </body>
 </html>
