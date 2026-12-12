@@ -642,7 +642,9 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
 
       _handleUserQueryOriginal(clean);
     };
-    // --- FIN FLUJO ANEXO A ---    slotSelect.addEventListener("change", () => {
+    // --- FIN FLUJO ANEXO A ---
+
+    slotSelect.addEventListener("change", () => {
       if (!slotSelect.value) return;
       addMessage(`Mi turno: ${slotSelect.value}`, "user");
       setTimeout(() => {
