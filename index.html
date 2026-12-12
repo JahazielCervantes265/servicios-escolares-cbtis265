@@ -114,6 +114,12 @@
       color: var(--text);
       border-bottom-left-radius: 4px;
     }
+    .msg.bot a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      word-break: break-all;
+    }
     .msg.user {
       align-self: flex-end;
       background: var(--user-bubble);
@@ -150,7 +156,22 @@
     .chat-input button:hover {
       background: var(--primary-dark);
     }
+    .print-btn {
+      margin-top: 10px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover {
+      background: var(--primary-dark);
+    }
   </style>
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
 </head>
 <body>
   <div class="chat-container">
@@ -176,6 +197,7 @@
     </div>
 
     <div class="quick-topics" id="quickTopics">
+      <button class="chip" data-q="llenar anexo a">Llenar Anexo A (PDF)</button>
       <button class="chip" data-q="fechas pago 17 y tramite viernes 18 de diciembre">Fechas (17 y 18 dic)</button>
       <button class="chip" data-q="que es el anexo a">¿Qué es el Anexo A?</button>
       <button class="chip" data-q="materias NA o NP y limite de 3">Materias NA / NP</button>
@@ -205,8 +227,8 @@
         keywords: ["fecha", "fechas", "17", "18", "viernes", "diciembre", "cuando", "orden", "boleta"],
         answer:
 `🗓️ Fechas del proceso (Semestre Agosto 2026 – Enero 2027):
-• 17 de diciembre de 2026: Entrega de boletas de calificaciones finales originales. Debes realizar el pago el MISMO DÍA (17 de diciembre) después de recibir tu boleta.
-• Viernes 18 de diciembre de 2026: Trámite en Control Escolar y Contraloría según tu horario asignado.
+- 17 de diciembre de 2026: Entrega de boletas de calificaciones finales originales. Debes realizar el pago el MISMO DÍA (17 de diciembre) después de recibir tu boleta.
+- Viernes 18 de diciembre de 2026: Trámite en Control Escolar y Contraloría según tu horario asignado.
 *Es obligatorio haber realizado el pago en los bancos indicados antes del trámite.*`
       },
       {
@@ -221,9 +243,9 @@ El formato (Anexo A) fue enviado al grupo de WhatsApp oficial de tu grupo, puede
         keywords: ["na", "np", "recursamiento", "cuantas", "materias", "asignaturas", "5", "cinco", "3", "tres"],
         answer:
 `📌 Asignaturas permitidas (NA vs NP):
-• Puedes solicitar 1, 2 o 3 exámenes extraordinarios de asignaturas NO acreditadas con tipo NA cursadas en el presente semestre.
-• Las asignaturas NO acreditadas con NP se regularizan mediante Recursamiento Semestral.
-• Si tienes 5 o más asignaturas no acreditadas, acude a Control Escolar ANTES de realizar el pago.`
+- Puedes solicitar 1, 2 o 3 exámenes extraordinarios de asignaturas NO acreditadas con tipo NA cursadas en el presente semestre.
+- Las asignaturas NO acreditadas con NP se regularizan mediante Recursamiento Semestral.
+- Si tienes 5 o más asignaturas no acreditadas, acude a Control Escolar ANTES de realizar el pago.`
       },
       {
         keywords: ["pago", "e5cinco", "e5", "banco", "bancomer", "banamex", "hoja de ayuda", "17", "11:00", "11"],
@@ -240,8 +262,8 @@ El formato (Anexo A) fue enviado al grupo de WhatsApp oficial de tu grupo, puede
         answer:
 `📄 Documentos y requisitos (viernes 18 de diciembre de 2026):
 Presenta tu credencial del plantel y porta el uniforme completo:
-• En Contraloría: Comprobante de pago (realizado el 17 de diciembre el mismo día de la entrega de boletas).
-• En Control Escolar:
+- En Contraloría: Comprobante de pago (realizado el 17 de diciembre el mismo día de la entrega de boletas).
+- En Control Escolar:
   1) Solicitud de Examen Extraordinario (Anexo A): requisita DE MANERA DIGITAL tus datos personales (iniciando por apellido paterno) en los dos recuadros. Deja vacíos docente, fecha y horario; esa información estará disponible en los tableros del plantel el 11 de diciembre de 2026 y se llena con lapicero al momento del trámite el viernes 18 de diciembre de acuerdo con la programación.
   2) Boleta de calificaciones finales original (entregada el 17 de diciembre de 2026).`
       },
@@ -249,15 +271,15 @@ Presenta tu credencial del plantel y porta el uniforme completo:
         keywords: ["horario", "horarios", "18/dic/2026", "grupo", "semestre", "especialidad", "programacion", "arh", "alimentos", "todos"],
         answer:
 `⏰ Programación para el trámite — Viernes 18/DIC/2026 (sin cambios de fecha):
-• 1° · ARH (A, B, C): 7:30 am
-• 1° · Programación (D, E): 7:50 am
-• 1° · Prep. de Alim. y Beb. (F, G): 8:10 am
-• 3° · ARH (A, B, C): 8:30 am
-• 3° · Programación (A, B): 8:50 am
-• 3° · Prep. de Alim. y Beb. (A, B): 9:10 am
-• 5° · ARH (A, B, C): 9:30 am
-• 5° · Programación (A, B): 9:50 am
-• 5° · Prep. de Alim. y Beb. (A, B): 10:10 am`
+- 1° · ARH (A, B, C): 7:30 am
+- 1° · Programación (D, E): 7:50 am
+- 1° · Prep. de Alim. y Beb. (F, G): 8:10 am
+- 3° · ARH (A, B, C): 8:30 am
+- 3° · Programación (A, B): 8:50 am
+- 3° · Prep. de Alim. y Beb. (A, B): 9:10 am
+- 5° · ARH (A, B, C): 9:30 am
+- 5° · Programación (A, B): 9:50 am
+- 5° · Prep. de Alim. y Beb. (A, B): 10:10 am`
       },
       {
         keywords: ["duda", "dudas", "aclaracion", "17", "diciembre", "boletas", "7:30", "8:30", "control escolar"],
@@ -352,6 +374,150 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
       addMessage(clean, "user");
       setTimeout(() => addMessage(getReply(clean), "bot"), 180);
     }
+
+    // --- FLUJO CAPTURA ÚNICA Y LLENADO ESPEJO PDF ANEXO A ---
+    const RUTA_PDF_ANEXO_A = "./anexo-a-1ero.pdf";
+
+    const MAPA_CAMPOS_PDF = {
+      sem: ["SEM", "SEM_2"],
+      grupo: ["GRUPO", "GRUPO_2"],
+      especialidad: ["ESPECIALIDAD", "ESPECIALIDAD_2"],
+      nombreAlumno: ["NOMBRE DEL ALUMNOA", "NOMBRE DEL ALUMNOA_2"],
+      numControl: ["NUM DE CONTROL", "NUM DE CONTROL_2"],
+      telefono: ["NUM DE TEL DEL ALUMNO", "NUM DE TEL DEL ALUMNO_2"]
+    };
+
+    const PREGUNTAS_ANEXO_A = [
+      { key: "sem", texto: "1/6 · Escribe tu SEMESTRE (ej. 1° o Primero):" },
+      { key: "grupo", texto: "2/6 · Escribe tu GRUPO (ej. A, B, C, D, E, F o G):" },
+      { key: "especialidad", texto: "3/6 · Escribe tu ESPECIALIDAD (ej. Programación, ARH o Prep. de Alim. y Beb.):" },
+      {
+        key: "nombreAlumno",
+        texto: "4/6 · Escribe el NOMBRE DEL ALUMNO(A) iniciando por Apellido Paterno, Apellido Materno y Nombre(s) (ej. López García Sofía):"
+      },
+      { key: "numControl", texto: "5/6 · Escribe tu NÚM. DE CONTROL:" },
+      { key: "telefono", texto: "6/6 · Escribe tu NÚM. DE TEL. DEL ALUMNO:" }
+    ];
+
+    let estadoAnexoA = { activo: false, paso: 0, datos: {} };
+    let ultimoDatosPdf = null;
+
+    function iniciarCapturaAnexoA() {
+      estadoAnexoA = { activo: true, paso: 0, datos: {} };
+      addMessage(
+        "Te pediré tus datos una sola vez y se llenarán en ambas partes del formato PDF (arriba y abajo) para cuando se corte a la mitad. Dejaremos vacíos Docente, Fecha y Horario para llenarlos a mano según tableros y programación del 18/DIC/2026.",
+        "bot"
+      );
+      setTimeout(() => addMessage(PREGUNTAS_ANEXO_A[0].texto, "bot"), 180);
+    }
+
+    async function generarYDescargarPdfAnexoA(datos) {
+      const resp = await fetch(RUTA_PDF_ANEXO_A);
+      if (!resp.ok) {
+        throw new Error(`No se pudo cargar el PDF (${resp.status}). Verifica que anexo-a-1ero.pdf esté en GitHub.`);
+      }
+      const pdfBytes = await resp.arrayBuffer();
+      const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
+      const form = pdfDoc.getForm();
+
+      for (const [clave, nombresPdf] of Object.entries(MAPA_CAMPOS_PDF)) {
+        const valor = (datos[clave] || "").trim();
+        for (const nombreCampo of nombresPdf) {
+          try {
+            const campo = form.getTextField(nombreCampo);
+            campo.setText(valor);
+          } catch (e) {
+            console.warn(`Campo no encontrado en el PDF: "${nombreCampo}"`, e);
+          }
+        }
+      }
+
+      form.updateFieldAppearances();
+
+      const bytesFinales = await pdfDoc.save();
+      const blob = new Blob([bytesFinales], { type: "application/pdf" });
+      const urlBlob = URL.createObjectURL(blob);
+
+      const nombreLimpio = (datos.nombreAlumno || "Alumno")
+        .trim()
+        .replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_-]+/g, "_");
+
+      const enlace = document.createElement("a");
+      enlace.href = urlBlob;
+      enlace.download = `Anexo_A_1ero_${nombreLimpio}.pdf`;
+      document.body.appendChild(enlace);
+      enlace.click();
+      enlace.remove();
+
+      setTimeout(() => URL.revokeObjectURL(urlBlob), 3000);
+    }
+
+    function mostrarBotonDescargaPdf(datos) {
+      ultimoDatosPdf = { ...datos };
+      const div = document.createElement("div");
+      div.className = "msg bot";
+      div.innerHTML =
+        `¡Listo! Capturé tus datos una vez y los preparé para ambas mitades de la solicitud:<br>` +
+        `• <strong>Semestre / Grupo / Especialidad:</strong> ${datos.sem} · ${datos.grupo} · ${datos.especialidad}<br>` +
+        `• <strong>Alumno(a):</strong> ${datos.nombreAlumno}<br>` +
+        `• <strong>No. de control / Teléfono:</strong> ${datos.numControl} · ${datos.telefono}<br>` +
+        `<button type="button" class="print-btn" id="btnDescargarPdfAnexoA">Descargar PDF requisitado</button>`;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      document.getElementById("btnDescargarPdfAnexoA").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        btn.textContent = "Generando PDF...";
+        try {
+          await generarYDescargarPdfAnexoA(ultimoDatosPdf);
+          addMessage("Se descargó tu PDF del Anexo A con ambas partes requisitadas.", "bot");
+        } catch (err) {
+          addMessage(`Ocurrió un problema al generar el PDF: ${err.message}`, "bot");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Descargar PDF requisitado";
+        }
+      });
+    }
+
+    const _handleUserQueryOriginal = handleUserQuery;
+    handleUserQuery = function (text) {
+      const clean = text.trim();
+      if (!clean) return;
+
+      if (estadoAnexoA.activo) {
+        addMessage(clean, "user");
+        const pasoActual = PREGUNTAS_ANEXO_A[estadoAnexoA.paso];
+        estadoAnexoA.datos[pasoActual.key] = clean;
+        estadoAnexoA.paso++;
+
+        if (estadoAnexoA.paso < PREGUNTAS_ANEXO_A.length) {
+          const siguienteTexto = PREGUNTAS_ANEXO_A[estadoAnexoA.paso].texto;
+          setTimeout(() => addMessage(siguienteTexto, "bot"), 180);
+        } else {
+          const completados = { ...estadoAnexoA.datos };
+          estadoAnexoA = { activo: false, paso: 0, datos: {} };
+          setTimeout(() => mostrarBotonDescargaPdf(completados), 180);
+        }
+        return;
+      }
+
+      const norm = normalize(clean);
+      if (
+        norm.includes("generar anexo") ||
+        norm.includes("llenar anexo") ||
+        norm.includes("llenar solicitud") ||
+        norm.includes("descargar anexo")
+      ) {
+        addMessage(clean, "user");
+        setTimeout(() => iniciarCapturaAnexoA(), 180);
+        return;
+      }
+
+      _handleUserQueryOriginal(clean);
+    };
+    // --- FIN FLUJO ANEXO A ---
 
     slotSelect.addEventListener("change", () => {
       if (!slotSelect.value) return;
