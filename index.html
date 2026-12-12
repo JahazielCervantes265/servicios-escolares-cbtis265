@@ -280,10 +280,37 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
         .replace(/[\u0300-\u036f]/g, "");
     }
 
+    function linkifyText(text) {
+      return text.replace(
+        /(https?:\/\/[^\s<]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer" onclick="return confirmarSalidaE5(event, this.href);">$1</a>'
+      );
+    }
+
+    function confirmarSalidaE5(event, url) {
+      const avanzar = confirm(
+        "Vas a salir del asistente y abrir la página externa de e5cinco para generar tu Hoja de Ayuda.\n\n¿Deseas continuar?"
+      );
+      if (!avanzar) {
+        event.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
     function addMessage(text, sender) {
       const div = document.createElement("div");
       div.className = `msg ${sender}`;
-      div.textContent = text;
+      if (sender === "bot") {
+        const safeHtml = text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\n/g, "<br>");
+        div.innerHTML = linkifyText(safeHtml);
+      } else {
+        div.textContent = text;
+      }
       chatMessages.appendChild(div);
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }
