@@ -189,3 +189,177 @@
 
     <form class="chat-input" id="chatForm">
       <input
+        type="text"
+        id="userInput"
+        placeholder="Escribe tu duda (ej. ¿qué es el anexo a?, ¿cuándo pago?, ¿qué llevo?)"
+        autocomplete="off"
+        required
+      />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <script>
+    const KNOWLEDGE_BASE = [
+      {
+        keywords: ["fecha", "fechas", "17", "18", "viernes", "diciembre", "cuando", "orden", "boleta"],
+        answer:
+`🗓️ Fechas del proceso (Semestre Agosto 2026 – Enero 2027):
+• 17 de diciembre de 2026: Entrega de boletas de calificaciones finales originales. Debes realizar el pago el MISMO DÍA (17 de diciembre) después de recibir tu boleta.
+• Viernes 18 de diciembre de 2026: Trámite en Control Escolar y Contraloría según tu horario asignado.
+*Es obligatorio haber realizado el pago en los bancos indicados antes del trámite.*`
+      },
+      {
+        keywords: ["anexo a", "anexo", "solicitud", "formato", "whatsapp", "requisitar", "digital", "lapicero"],
+        answer:
+`📝 ¿Qué es el Anexo A?
+Es la Solicitud de Examen Extraordinario. La cual debes de requisitar DE MANERA DIGITAL los datos personales del alumno (iniciando por el Apellido paterno) en los recuadros que aparecen en la solicitud, debes de dejar vacíos los espacios de docente, fecha y horario, ya que, ESA INFORMACIÓN ESTARÁ DISPONIBLE EN LOS TABLEROS DEL PLANTEL EL DÍA 11 DE DICIEMBRE DE 2026 y será requisitada con un lapicero al momento de realizar el trámite el viernes 18 de diciembre de acuerdo a la programación.
+
+El formato (Anexo A) fue enviado al grupo de WhatsApp oficial de tu grupo, puedes localizarlo ahí, o solicitarlo a alguno de tus compañeros.`
+      },
+      {
+        keywords: ["na", "np", "recursamiento", "cuantas", "materias", "asignaturas", "5", "cinco", "3", "tres"],
+        answer:
+`📌 Asignaturas permitidas (NA vs NP):
+• Puedes solicitar 1, 2 o 3 exámenes extraordinarios de asignaturas NO acreditadas con tipo NA cursadas en el presente semestre.
+• Las asignaturas NO acreditadas con NP se regularizan mediante Recursamiento Semestral.
+• Si tienes 5 o más asignaturas no acreditadas, acude a Control Escolar ANTES de realizar el pago.`
+      },
+      {
+        keywords: ["pago", "e5cinco", "e5", "banco", "bancomer", "banamex", "hoja de ayuda", "17", "11:00", "11"],
+        answer:
+`💳 Pago de derechos (formato e5cinco — 17 de diciembre de 2026):
+1. Entra a: http://www.sep.gob.mx/work/appsite/e5_ene12/dpa/hojaayuda.html?institucion=dgeti
+2. Selecciona "Persona Física" y anota tus datos (CURP, nombre y apellidos).
+3. Selecciona "Exámenes extraordinarios por materia en educación media superior".
+4. Escribe 1, 2 o 3 según la cantidad de exámenes, da clic en "TOTAL A PAGAR" e imprime la Hoja de Ayuda.
+5. Realiza el pago el mismo día de la entrega de boletas (17 de diciembre) en cualquier Bancomer o Banamex presentando la Hoja de Ayuda impresa, de preferencia antes de las 11:00 horas.`
+      },
+      {
+        keywords: ["documentos", "boleta", "contraloria", "uniforme", "credencial", "tableros", "11 de diciembre"],
+        answer:
+`📄 Documentos y requisitos (viernes 18 de diciembre de 2026):
+Presenta tu credencial del plantel y porta el uniforme completo:
+• En Contraloría: Comprobante de pago (realizado el 17 de diciembre el mismo día de la entrega de boletas).
+• En Control Escolar:
+  1) Solicitud de Examen Extraordinario (Anexo A): requisita DE MANERA DIGITAL tus datos personales (iniciando por apellido paterno) en los dos recuadros. Deja vacíos docente, fecha y horario; esa información estará disponible en los tableros del plantel el 11 de diciembre de 2026 y se llena con lapicero al momento del trámite el viernes 18 de diciembre de acuerdo con la programación.
+  2) Boleta de calificaciones finales original (entregada el 17 de diciembre de 2026).`
+      },
+      {
+        keywords: ["horario", "horarios", "18/dic/2026", "grupo", "semestre", "especialidad", "programacion", "arh", "alimentos", "todos"],
+        answer:
+`⏰ Programación para el trámite — Viernes 18/DIC/2026 (sin cambios de fecha):
+• 1° · ARH (A, B, C): 7:30 am
+• 1° · Programación (D, E): 7:50 am
+• 1° · Prep. de Alim. y Beb. (F, G): 8:10 am
+• 3° · ARH (A, B, C): 8:30 am
+• 3° · Programación (A, B): 8:50 am
+• 3° · Prep. de Alim. y Beb. (A, B): 9:10 am
+• 5° · ARH (A, B, C): 9:30 am
+• 5° · Programación (A, B): 9:50 am
+• 5° · Prep. de Alim. y Beb. (A, B): 10:10 am`
+      },
+      {
+        keywords: ["duda", "dudas", "aclaracion", "17", "diciembre", "boletas", "7:30", "8:30", "control escolar"],
+        answer:
+`ℹ️ Aclaración de dudas:
+Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS DE LA ENTREGA DE BOLETAS DE CALIFICACIONES FINALES de 7:30AM A 8:30AM.`
+      }
+    ];
+
+    const chatMessages = document.getElementById("chatMessages");
+    const chatForm = document.getElementById("chatForm");
+    const userInput = document.getElementById("userInput");
+    const quickTopics = document.getElementById("quickTopics");
+    const slotSelect = document.getElementById("slotSelect");
+
+    function normalize(text) {
+      return text
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function addMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getReply(query) {
+      const q = normalize(query);
+      let bestMatch = null;
+      let bestScore = 0;
+
+      for (const item of KNOWLEDGE_BASE) {
+        let score = 0;
+        for (const kw of item.keywords) {
+          if (q.includes(normalize(kw))) score++;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestMatch = item;
+        }
+      }
+
+      if (bestMatch && bestScore > 0) {
+        return bestMatch.answer;
+      }
+
+      return (
+        "No encontré una coincidencia exacta. Puedes consultar:\n" +
+        "• Fechas: pago el 17/DIC/2026 y trámite el viernes 18/DIC/2026\n" +
+        "• ¿Qué es el Anexo A? y cómo requisitarlo\n" +
+        "• Materias NA o NP / límite de 3 exámenes\n" +
+        "• Pago e5cinco en Bancomer o Banamex (de preferencia antes de las 11:00 h)\n" +
+        "• Solicitud Anexo A, boleta original, credencial y uniforme\n" +
+        "• Horarios del viernes 18 de diciembre o aclaración de dudas"
+      );
+    }
+
+    function handleUserQuery(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      addMessage(clean, "user");
+      setTimeout(() => addMessage(getReply(clean), "bot"), 180);
+    }
+
+    slotSelect.addEventListener("change", () => {
+      if (!slotSelect.value) return;
+      addMessage(`Mi turno: ${slotSelect.value}`, "user");
+      setTimeout(() => {
+        addMessage(
+          `⏰ Tu programación asignada es:\n${slotSelect.value}\n\nRecuerda: realiza tu pago en Bancomer o Banamex el 17 de diciembre tras recibir tu boleta y acude el viernes 18 de diciembre con uniforme completo, credencial, comprobante de pago (Contraloría), Anexo A y boleta original (Control Escolar).`,
+          "bot"
+        );
+      }, 180);
+    });
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleUserQuery(userInput.value);
+      userInput.value = "";
+      userInput.focus();
+    });
+
+    quickTopics.addEventListener("click", (e) => {
+      if (e.target.classList.contains("chip")) {
+        handleUserQuery(e.target.dataset.q);
+      }
+    });
+
+    addMessage(
+      "¡Hola! Soy el asistente de Servicios Escolares del CBTis 265 para el trámite de Exámenes Extraordinarios (Semestre Agosto 2026 – Enero 2027). El pago es el 17 de diciembre tras recibir tu boleta y el trámite es el viernes 18 de diciembre. ¿En qué te ayudo?",
+      "bot"
+    );
+  </script>
+</body>
+</html>
+```[cite: 24, 25, 26]
+
+### Para actualizarlo en GitHub
+
+1. Abre `index.html` en tu repositorio `servicios-escolares-cbtis265`, haz clic en el ícono del **lápiz**, selecciona todo (`Cmd + A`), borra y pega este código completo.
+2. Haz clic en **Commit changes**, espera ~1 minuto a que termine el despliegue y recarga la página con `Cmd + Shift + R` (Mac) o `Ctrl + Shift + R` (Windows).
