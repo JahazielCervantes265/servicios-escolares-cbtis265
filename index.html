@@ -387,12 +387,6 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
       telefono: ["NUM DE TEL DEL ALUMNO", "NUM DE TEL DEL ALUMNO_2"]
     };
 
-    const ESPECIALIDADES_3_5 = [
-      "ADMINISTRACION DE RECURSOS HUMANOS",
-      "PROGRAMACIÓN",
-      "ALIMENTOS Y BEBIDAS"
-    ];
-
     let estadoAnexoA = {
       activo: false,
       paso: null,
@@ -400,16 +394,14 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
     };
     let ultimoDatosPdf = null;
 
-    function interpretarSemestre(texto) {
-      const n = normalize(texto).trim();
-      if (n === "1" || n === "1°" || n === "1o" || n === "primero" || n === "1er") {
-        return "1";
-      }
-      if (n === "3" || n === "3°" || n === "3o" || n === "tercero" || n === "3er") {
-        return "3";
-      }
-      if (n === "5" || n === "5°" || n === "5o" || n === "quinto" || n === "5to") {
-        return "5";
+    function preguntaSemestreEstricto() {
+      return "1/6 · Escribe 1 si eres de primer semestre, 3 si eres de tercer semestre, 5 si eres de quinto semestre:";
+    }
+
+    function interpretarSemestreEstricto(texto) {
+      const t = texto.trim();
+      if (t === "1" || t === "3" || t === "5") {
+        return t;
       }
       return null;
     }
@@ -442,7 +434,7 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
     }
 
     function mensajePaso5() {
-      return "5/6 · Escribe tu número de control. Puedes obtenerlo o encontrarlo en tu boleta de calificaciones finales:";
+      return "5/6 · Escribe tu número de control. Puedes obtenerlo de tu boleta de calificaciones y consta de 14 dígitos:";
     }
 
     function mensajePaso6() {
@@ -453,10 +445,7 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
       estadoAnexoA = { activo: true, paso: "sem", datos: {} };
       addMessage("Te pedire tus datos para ayudarte a llenar tu solicitud de exámen extraordinario", "bot");
       setTimeout(() => {
-        addMessage(
-          "1/6 · Escribe tu semestre (1, 3 o 5; los únicos semestres válidos son 1 primero, 3 tercero y 5 quinto):",
-          "bot"
-        );
+        addMessage(preguntaSemestreEstricto(), "bot");
       }, 180);
     }
 
@@ -540,13 +529,10 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
         addMessage(clean, "user");
 
         if (estadoAnexoA.paso === "sem") {
-          const semValido = interpretarSemestre(clean);
+          const semValido = interpretarSemestreEstricto(clean);
           if (!semValido) {
             setTimeout(() => {
-              addMessage(
-                "Semestre no válido. Escribe únicamente 1, 3 o 5 (los únicos semestres válidos son 1 primero, 3 tercero y 5 quinto):",
-                "bot"
-              );
+              addMessage(preguntaSemestreEstricto(), "bot");
             }, 180);
             return;
           }
@@ -563,7 +549,7 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
             estadoAnexoA.paso = "nombre";
             setTimeout(() => {
               addMessage(
-                "3/6 · Por ser de 1er semestre, se asigna automáticamente: COMPONENTE DE FORMACIÓN FUNDAMENTAL.",
+                "3/6 · Por ser de primer semestre, se asigna automáticamente: COMPONENTE DE FORMACIÓN FUNDAMENTAL.",
                 "bot"
               );
               setTimeout(() => addMessage(mensajePaso4(), "bot"), 180);
@@ -600,7 +586,17 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
         }
 
         if (estadoAnexoA.paso === "control") {
-          estadoAnexoA.datos.numControl = clean;
+          const soloDigitos = clean.replace(/\D+/g, "");
+          if (soloDigitos.length !== 14) {
+            setTimeout(() => {
+              addMessage(
+                "El número de control está incompleto, intenta otra vez. Recuerda que puedes obtenerlo de tu boleta de calificaciones y consta de 14 dígitos:",
+                "bot"
+              );
+            }, 180);
+            return;
+          }
+          estadoAnexoA.datos.numControl = soloDigitos;
           estadoAnexoA.paso = "telefono";
           setTimeout(() => addMessage(mensajePaso6(), "bot"), 180);
           return;
