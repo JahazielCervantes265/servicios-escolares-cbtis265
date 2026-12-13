@@ -35,7 +35,7 @@
       display: flex;
       flex-direction: column;
       height: 90vh;
-      max-height: 800px;
+      max-height: 820px;
     }
     .chat-header {
       background: var(--primary);
@@ -50,7 +50,7 @@
     .chat-header p {
       margin: 4px 0 0;
       font-size: 0.85rem;
-      opacity: 0.92;
+      opacity: 0.94;
     }
     .schedule-bar {
       display: flex;
@@ -63,6 +63,8 @@
       font-size: 0.82rem;
     }
     .schedule-bar select {
+      flex: 1;
+      min-width: 220px;
       padding: 6px 10px;
       border: 1px solid #cbb994;
       border-radius: 8px;
@@ -101,7 +103,7 @@
       gap: 12px;
     }
     .msg {
-      max-width: 86%;
+      max-width: 88%;
       padding: 12px 14px;
       border-radius: 12px;
       line-height: 1.45;
@@ -125,6 +127,59 @@
       background: var(--user-bubble);
       color: #fff;
       border-bottom-right-radius: 4px;
+    }
+    .alert-red {
+      display: block;
+      color: #b91c1c;
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+    .option-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .opt-btn {
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .opt-btn.secondary {
+      border-color: #9ca3af;
+      color: #374151;
+    }
+    .opt-btn.secondary:hover {
+      background: #e5e7eb;
+      color: #111827;
+    }
+    .print-btn {
+      margin-top: 10px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover {
+      background: var(--primary-dark);
     }
     .chat-input {
       display: flex;
@@ -156,30 +211,6 @@
     .chat-input button:hover {
       background: var(--primary-dark);
     }
-    .alert-red {
-      display: inline-block;
-      color: #b91c1c;
-      background: #fef2f2;
-      border-left: 4px solid #dc2626;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-weight: 700;
-      margin: 4px 0;
-    }
-    .print-btn {
-      margin-top: 10px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .print-btn:hover {
-      background: var(--primary-dark);
-    }
   </style>
   <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
 </head>
@@ -187,11 +218,11 @@
   <div class="chat-container">
     <div class="chat-header">
       <h1>Servicios Escolares CBTis 265 — Trámite de Extraordinarios</h1>
-      <p>Semestre Agosto 2026 – Enero 2027 · Entrega de Boletas y pago EN BANCO 17/DIC/2026 ·Trámite EXTRAORDINARIO viernes 18/DIC/2026</p>
+      <p>Semestre Agosto 2026 – Enero 2027 · Pago en banco: 17/DIC/2026 · Trámite: viernes 18/DIC/2026</p>
     </div>
 
     <div class="schedule-bar">
-      <strong>Consultar mi turno (18/DIC/2026):</strong>
+      <strong>Mi turno (18/DIC/2026):</strong>
       <select id="slotSelect" aria-label="Selecciona tu semestre, especialidad y grupo">
         <option value="">Elige tu semestre / especialidad / grupo...</option>
         <option value="1° | ARH | Grupos A, B, C — Viernes 18/DIC/2026 a las 7:30 am">1° · ARH (A, B, C) — 7:30 am</option>
@@ -207,13 +238,11 @@
     </div>
 
     <div class="quick-topics" id="quickTopics">
-      <button class="chip" data-q="llenar anexo a">Llenar Anexo A (PDF)</button>
-      <button class="chip" data-q="fechas pago 17 y tramite viernes 18 de diciembre">Fechas (17 y 18 dic)</button>
+      <button class="chip" data-q="materias NA o NP y limite de 3">1️⃣ Materias NA / NP</button>
+      <button class="chip" data-q="pago e5cinco en bancomer o banamex antes de las 11">2️⃣ Pago en banco (17 dic)</button>
+      <button class="chip" data-q="llenar anexo a">3️⃣ Llenar Anexo A (PDF)</button>
+      <button class="chip" data-q="documentos solicitud anexo a boleta contraloria horarios 18 diciembre">4️⃣ Qué llevo y horarios (18 dic)</button>
       <button class="chip" data-q="que es el anexo a">¿Qué es el Anexo A?</button>
-      <button class="chip" data-q="materias NA o NP y limite de 3">Materias NA / NP</button>
-      <button class="chip" data-q="pago e5cinco en bancomer o banamex antes de las 11">Pago e5cinco</button>
-      <button class="chip" data-q="documentos solicitud anexo a boleta contraloria tableros">Requisitos para TRAMITE DE EXTRAORDINARIO</button>
-      <button class="chip" data-q="todos los horarios del 18 de diciembre">Todos los horarios</button>
       <button class="chip" data-q="aclaracion de dudas 17 de diciembre">Aclaración de dudas</button>
     </div>
 
@@ -223,7 +252,7 @@
       <input
         type="text"
         id="userInput"
-        placeholder="Escribe tu duda (ej. ¿qué es el anexo a?, ¿cuándo pago?, ¿qué llevo?)"
+        placeholder="Escribe tu duda o toca un botón arriba..."
         autocomplete="off"
         required
       />
@@ -232,88 +261,115 @@
   </div>
 
   <script>
+    const AVISO_MATERIAS_EXCLUIDAS =
+`[ROJO]⚠️ NO SE PRESENTA NI SE PAGA EXTRAORDINARIO EN:
+• FORMACIÓN SOCIOEMOCIONAL
+• SUBMÓDULOS PROFESIONALES DE LA ESPECIALIDAD
+¡No las incluyas en tu pago! El banco no devuelve dinero por pagos indebidos.[/ROJO]`;
+
     const KNOWLEDGE_BASE = [
       {
-        keywords: ["fecha", "fechas", "17", "18", "viernes", "diciembre", "cuando", "orden", "boleta"],
+        keywords: ["na", "np", "recursamiento", "cuantas", "materias", "asignaturas", "5", "cinco", "3", "tres", "limite"],
         answer:
-`🗓️ Fechas del proceso (Semestre Agosto 2026 – Enero 2027):
-- 17 de diciembre de 2026: Entrega de boletas de calificaciones finales originales. Debes realizar el pago el MISMO DÍA (17 de diciembre) después de recibir tu boleta.
-- Viernes 18 de diciembre de 2026: Trámite en Control Escolar y Contraloría según tu horario asignado.
-*Es obligatorio haber realizado el pago en los bancos indicados antes del trámite.*`
-      },
-      {
-        keywords: ["anexo a", "anexo", "solicitud", "formato", "whatsapp", "requisitar", "digital", "lapicero"],
-        answer:
-`📝 ¿Qué es el Anexo A?
-Es la Solicitud de Examen Extraordinario. La cual debes de requisitar DE MANERA DIGITAL los datos personales del alumno (iniciando por el Apellido paterno) en los recuadros que aparecen en la solicitud, debes de dejar vacíos los espacios de docente, fecha y horario, ya que, ESA INFORMACIÓN ESTARÁ DISPONIBLE EN LOS TABLEROS DEL PLANTEL EL DÍA 11 DE DICIEMBRE DE 2026 y será requisitada con un lapicero al momento de realizar el trámite el viernes 18 de diciembre de acuerdo a la programación.
+`📌 Materias permitidas (NA vs NP):
+• Puedes pedir 1, 2 o 3 extraordinarios de materias con NA de este semestre.
+• Las materias con NP van a Recursamiento Semestral (no a extraordinario).
+• Si tienes 5 o más reprobadas, ve a Control Escolar ANTES de pagar.
 
-El formato (Anexo A) fue enviado al grupo de WhatsApp oficial de tu grupo, puedes localizarlo ahí, o aquí tambien lo puedes encontrar en la opción que dice "LLENAR ANEXO A (PDF).`
-      },
-      {
-        keywords: ["na", "np", "recursamiento", "cuantas", "materias", "asignaturas", "5", "cinco", "3", "tres"],
-        answer:
-`📌 Asignaturas permitidas (NA vs NP):
-- Puedes solicitar 1, 2 o 3 exámenes extraordinarios de asignaturas NO acreditadas con tipo NA cursadas en el presente semestre.
-- Las asignaturas NO acreditadas con NP se regularizan mediante Recursamiento Semestral.
-- Si tienes 5 o más asignaturas no acreditadas, acude a Control Escolar ANTES de realizar el pago.`
+${AVISO_MATERIAS_EXCLUIDAS}`
       },
       {
         keywords: ["pago", "e5cinco", "e5", "banco", "bancomer", "banamex", "hoja de ayuda", "17", "11:00", "11"],
         answer:
-`💳 Pago de derechos (formato e5cinco — 17 de diciembre de 2026):
-NOTA IMPORTANTE: 
-[ROJO]         
-PARA FORMACIÓN SOCIOEMOCIONAL y SUBMÓDULOS PROFESIONALES   
-¡¡ N O   -   SE   -   P R E S E N T A  --   E X T R A O R D I N A R I O!!     
-           
-  NO    SE     PAGA    EXTRAORDINARIO    PARA:
-FORMACIÓN  SOCIOEMOCIONAL
-Y SUBMODULOS PROFESIONALES DE LA ESPECIALIDAD[/ROJO] 
-              
-Para el resto de las asignaturas:
+`💳 Pago en banco (miércoles 17 de diciembre de 2026):
+${AVISO_MATERIAS_EXCLUIDAS}
+Para las demás asignaturas con NA:
 1. Entra a: http://www.sep.gob.mx/work/appsite/e5_ene12/dpa/hojaayuda.html?institucion=dgeti
-2. Selecciona "Persona Física" y anota tus datos (CURP, nombre y apellidos).
-3. Selecciona "Exámenes extraordinarios por materia en educación media superior".
-4. Escribe 1, 2 o 3 según la cantidad de exámenes, da clic en "TOTAL A PAGAR" e imprime la Hoja de Ayuda.
-5. Realiza el pago el mismo día de la entrega de boletas (17 de diciembre) en cualquier Bancomer o Banamex presentando la Hoja de Ayuda impresa, de preferencia antes de las 11:00 horas.`
+2. Elige "Persona Física" y anota CURP, nombre y apellidos.
+3. Elige "Exámenes extraordinarios por materia en educación media superior".
+4. Pon 1, 2 o 3 materias, pulsa "TOTAL A PAGAR" e imprime tu Hoja de Ayuda.
+5. Paga el mismo 17 de diciembre en Bancomer o Banamex (de preferencia antes de las 11:00 am).`
       },
       {
-        keywords: ["documentos", "boleta", "contraloria", "uniforme", "credencial", "tableros", "11 de diciembre"],
+        keywords: ["anexo a", "anexo", "solicitud", "formato", "whatsapp", "requisitar", "digital", "lapicero", "tableros"],
         answer:
-`📄 Documentos y requisitos (viernes 18 de diciembre de 2026):
-Presenta tu credencial del plantel y porta el uniforme completo:
-- En Contraloría: Comprobante de pago (realizado el 17 de diciembre el mismo día de la entrega de boletas).
-- En Control Escolar:
-  1) Solicitud de Examen Extraordinario (Anexo A): requisita DE MANERA DIGITAL tus datos personales (iniciando por apellido paterno) en los dos recuadros. Deja vacíos docente, fecha y horario; esa información estará disponible en los tableros del plantel el 11 de diciembre de 2026 y se llena con lapicero al momento del trámite el viernes 18 de diciembre de acuerdo con la programación.
-  2) Boleta de calificaciones finales original (entregada el 17 de diciembre de 2026).`
+`📝 ¿Qué es el Anexo A?
+Es tu Solicitud de Examen Extraordinario.
+• Llena aquí tus datos personales (empezando por apellido paterno), descarga el PDF e imprímelo.
+• Deja en blanco docente, fecha y horario: eso estará en los tableros del plantel el 11 de diciembre de 2026 y lo llenas con lapicero el día del trámite.
+• También se compartió en el grupo de WhatsApp de tu grupo.`
       },
       {
-        keywords: ["horario", "horarios", "18/dic/2026", "grupo", "semestre", "especialidad", "programacion", "arh", "alimentos", "todos"],
+        keywords: ["fecha", "fechas", "17", "18", "viernes", "diciembre", "cuando", "orden", "boleta", "documentos", "contraloria", "uniforme", "credencial", "horario", "horarios", "todos"],
         answer:
-`⏰ Programación para el trámite — Viernes 18/DIC/2026 (sin cambios de fecha):
-- 1° · ARH (A, B, C): 7:30 am
-- 1° · Programación (D, E): 7:50 am
-- 1° · Prep. de Alim. y Beb. (F, G): 8:10 am
-- 3° · ARH (A, B, C): 8:30 am
-- 3° · Programación (A, B): 8:50 am
-- 3° · Prep. de Alim. y Beb. (A, B): 9:10 am
-- 5° · ARH (A, B, C): 9:30 am
-- 5° · Programación (A, B): 9:50 am
-- 5° · Prep. de Alim. y Beb. (A, B): 10:10 am`
+`🗓️ Fechas, requisitos y horarios:
+• 17 de diciembre: Recibes tu boleta original y pagas en el banco el mismo día.
+• Viernes 18 de diciembre: Trámite con uniforme completo y credencial:
+  – Contraloría: Comprobante de pago del 17 de dic.
+  – Control Escolar: Anexo A requisitado + boleta original.
+
+⏰ Horarios del viernes 18/DIC/2026:
+• 1° · ARH (A, B, C): 7:30 am
+• 1° · Programación (D, E): 7:50 am
+• 1° · Prep. de Alim. y Beb. (F, G): 8:10 am
+• 3° · ARH (A, B, C): 8:30 am
+• 3° · Programación (A, B): 8:50 am
+• 3° · Prep. de Alim. y Beb. (A, B): 9:10 am
+• 5° · ARH (A, B, C): 9:30 am
+• 5° · Programación (A, B): 9:50 am
+• 5° · Prep. de Alim. y Beb. (A, B): 10:10 am`
       },
       {
         keywords: ["duda", "dudas", "aclaracion", "17", "diciembre", "boletas", "7:30", "8:30", "control escolar"],
         answer:
 `ℹ️ Aclaración de dudas:
-Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS DE LA ENTREGA DE BOLETAS DE CALIFICACIONES FINALES de 7:30AM A 8:30AM.`
+Acude a Control Escolar el 17 de diciembre de 2026, de 7:30 am a 8:30 am (después de recibir tu boleta).`
       }
     ];
+
+    const GRUPOS_POR_CONFIG = {
+      "1": {
+        "COMPONENTE DE FORMACIÓN FUNDAMENTAL": ["A", "B", "C", "D", "E", "F", "G"]
+      },
+      "3": {
+        "ADMINISTRACION DE RECURSOS HUMANOS": ["A", "B", "C"],
+        "PROGRAMACIÓN": ["A", "B"],
+        "ALIMENTOS Y BEBIDAS": ["A", "B"]
+      },
+      "5": {
+        "ADMINISTRACION DE RECURSOS HUMANOS": ["A", "B", "C"],
+        "PROGRAMACIÓN": ["A", "B"],
+        "ALIMENTOS Y BEBIDAS": ["A", "B"]
+      }
+    };
+
+    const RUTAS_PDF_POR_SEMESTRE = {
+      "1": "./anexo-a-1ero.pdf",
+      "3": "./anexo-a-3ero.pdf",
+      "5": "./anexo-a-5to.pdf"
+    };
+
+    const MAPA_CAMPOS_PDF = {
+      sem: ["SEM", "SEM_2"],
+      grupo: ["GRUPO", "GRUPO_2"],
+      especialidad: ["ESPECIALIDAD", "ESPECIALIDAD_2"],
+      nombreAlumno: ["NOMBRE DEL ALUMNOA", "NOMBRE DEL ALUMNOA_2"],
+      numControl: ["NUM DE CONTROL", "NUM DE CONTROL_2"],
+      telefono: ["NUM DE TEL DEL ALUMNO", "NUM DE TEL DEL ALUMNO_2"]
+    };
 
     const chatMessages = document.getElementById("chatMessages");
     const chatForm = document.getElementById("chatForm");
     const userInput = document.getElementById("userInput");
     const quickTopics = document.getElementById("quickTopics");
     const slotSelect = document.getElementById("slotSelect");
+
+    let estadoAnexoA = {
+      activo: false,
+      paso: null,
+      datos: {}
+    };
+    let ultimoDatosPdf = null;
 
     function normalize(text) {
       return text
@@ -331,7 +387,7 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
 
     function confirmarSalidaE5(event, url) {
       const avanzar = confirm(
-        "Vas a salir del asistente y abrir la página externa de e5cinco para generar tu Hoja de Ayuda.\n\n¿Deseas continuar?"
+        "Vas a abrir la página externa de e5cinco para generar tu Hoja de Ayuda.\n\n¿Deseas continuar?"
       );
       if (!avanzar) {
         event.preventDefault();
@@ -340,7 +396,7 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
       return true;
     }
 
-    function addMessage(text, sender) {
+    function addMessage(text, sender, opciones = null) {
       const div = document.createElement("div");
       div.className = `msg ${sender}`;
       if (sender === "bot") {
@@ -351,6 +407,20 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
           .replace(/\[ROJO\]([\s\S]*?)\[\/ROJO\]/g, '<span class="alert-red">$1</span>')
           .replace(/\n/g, "<br>");
         div.innerHTML = linkifyText(safeHtml);
+
+        if (Array.isArray(opciones) && opciones.length > 0) {
+          const wrap = document.createElement("div");
+          wrap.className = "option-group";
+          opciones.forEach((op) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `opt-btn ${op.secondary ? "secondary" : ""}`;
+            btn.textContent = op.label;
+            btn.addEventListener("click", op.onClick);
+            wrap.appendChild(btn);
+          });
+          div.appendChild(wrap);
+        }
       } else {
         div.textContent = text;
       }
@@ -358,120 +428,104 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
-    function getReply(query) {
-      const q = normalize(query);
-      let bestMatch = null;
-      let bestScore = 0;
+    function cancelarCapturaAnexoA(motivo = "Llenado cancelado. ¿En qué más te ayudo?") {
+      estadoAnexoA = { activo: false, paso: null, datos: {} };
+      addMessage(motivo, "bot");
+    }
 
-      for (const item of KNOWLEDGE_BASE) {
-        let score = 0;
-        for (const kw of item.keywords) {
-          if (q.includes(normalize(kw))) score++;
-        }
-        if (score > bestScore) {
-          bestScore = score;
-          bestMatch = item;
-        }
-      }
-
-      if (bestMatch && bestScore > 0) {
-        return bestMatch.answer;
-      }
-
-      return (
-        "No encontré una coincidencia exacta. Puedes consultar:\n" +
-        "• Fechas: pago el 17/DIC/2026 y trámite el viernes 18/DIC/2026\n" +
-        "• ¿Qué es el Anexo A? y cómo requisitarlo\n" +
-        "• Materias NA o NP / límite de 3 exámenes\n" +
-        "• Pago e5cinco en Bancomer o Banamex (de preferencia antes de las 11:00 h)\n" +
-        "• Solicitud Anexo A, boleta original, credencial y uniforme\n" +
-        "• Horarios del viernes 18 de diciembre o aclaración de dudas"
+    function mostrarPasoSemestre() {
+      estadoAnexoA.paso = "sem";
+      addMessage(
+        "Paso 1 de 5 · Toca tu semestre:",
+        "bot",
+        [
+          { label: "1° Semestre", onClick: () => seleccionarSemestre("1") },
+          { label: "3° Semestre", onClick: () => seleccionarSemestre("3") },
+          { label: "5° Semestre", onClick: () => seleccionarSemestre("5") },
+          { label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() }
+        ]
       );
     }
 
-    function handleUserQuery(text) {
-      const clean = text.trim();
-      if (!clean) return;
-      addMessage(clean, "user");
-      setTimeout(() => addMessage(getReply(clean), "bot"), 180);
-    }
+    function seleccionarSemestre(sem) {
+      addMessage(`${sem}° Semestre`, "user");
+      estadoAnexoA.datos.sem = sem;
 
-    // --- FLUJO CAPTURA ÚNICA Y LLENADO ESPEJO PDF ANEXO A ---
-    const RUTAS_PDF_POR_SEMESTRE = {
-      "1": "./anexo-a-1ero.pdf",
-      "3": "./anexo-a-3ero.pdf",
-      "5": "./anexo-a-5to.pdf"
-    };
-
-    const MAPA_CAMPOS_PDF = {
-      sem: ["SEM", "SEM_2"],
-      grupo: ["GRUPO", "GRUPO_2"],
-      especialidad: ["ESPECIALIDAD", "ESPECIALIDAD_2"],
-      nombreAlumno: ["NOMBRE DEL ALUMNOA", "NOMBRE DEL ALUMNOA_2"],
-      numControl: ["NUM DE CONTROL", "NUM DE CONTROL_2"],
-      telefono: ["NUM DE TEL DEL ALUMNO", "NUM DE TEL DEL ALUMNO_2"]
-    };
-
-    let estadoAnexoA = {
-      activo: false,
-      paso: null,
-      datos: {}
-    };
-    let ultimoDatosPdf = null;
-
-    function preguntaSemestreEstricto() {
-      return "1/6 · Escribe 1 si eres de primer semestre, 3 si eres de tercer semestre, 5 si eres de quinto semestre:";
-    }
-
-    function interpretarSemestreEstricto(texto) {
-      const t = texto.trim();
-      if (t === "1" || t === "3" || t === "5") {
-        return t;
+      if (sem === "1") {
+        estadoAnexoA.datos.especialidad = "COMPONENTE DE FORMACIÓN FUNDAMENTAL";
+        mostrarPasoGrupo("1", "COMPONENTE DE FORMACIÓN FUNDAMENTAL");
+      } else {
+        estadoAnexoA.paso = "especialidad";
+        addMessage(
+          `Paso 2 de 5 · Toca tu especialidad (${sem}° semestre):`,
+          "bot",
+          [
+            {
+              label: "ARH",
+              onClick: () => seleccionarEspecialidad("ADMINISTRACION DE RECURSOS HUMANOS", "ARH")
+            },
+            {
+              label: "Programación",
+              onClick: () => seleccionarEspecialidad("PROGRAMACIÓN", "Programación")
+            },
+            {
+              label: "Alimentos y Bebidas",
+              onClick: () => seleccionarEspecialidad("ALIMENTOS Y BEBIDAS", "Alimentos y Bebidas")
+            },
+            { label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() }
+          ]
+        );
       }
-      return null;
     }
 
-    function interpretarEspecialidad(texto) {
+    function seleccionarEspecialidad(valorOficial, etiquetaVisible) {
+      addMessage(etiquetaVisible, "user");
+      estadoAnexoA.datos.especialidad = valorOficial;
+      mostrarPasoGrupo(estadoAnexoA.datos.sem, valorOficial);
+    }
+
+    function mostrarPasoGrupo(sem, especialidad) {
+      estadoAnexoA.paso = "grupo";
+      const grupos = (GRUPOS_POR_CONFIG[sem] && GRUPOS_POR_CONFIG[sem][especialidad]) || ["A", "B", "C", "D", "E", "F", "G"];
+      const pasoTxt = sem === "1" ? "Paso 2 de 5" : "Paso 3 de 5";
+      const botones = grupos.map((g) => ({
+        label: `Grupo ${g}`,
+        onClick: () => seleccionarGrupo(g)
+      }));
+      botones.push({ label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() });
+
+      addMessage(`${pasoTxt} · Toca tu grupo:`, "bot", botones);
+    }
+
+    function seleccionarGrupo(grupo) {
+      addMessage(`Grupo ${grupo}`, "user");
+      estadoAnexoA.datos.grupo = grupo;
+      estadoAnexoA.paso = "nombre";
+      addMessage(
+        "Escribe tu nombre completo empezando por apellidos (ej. LÓPEZ GARCÍA SOFÍA):",
+        "bot",
+        [{ label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() }]
+      );
+    }
+
+    function iniciarCapturaAnexoA() {
+      estadoAnexoA = { activo: true, paso: "sem", datos: {} };
+      addMessage("Solo tocas 3 botones y escribes 3 datos rápidos para tu Anexo A:", "bot");
+      setTimeout(() => mostrarPasoSemestre(), 140);
+    }
+
+    function interpretarEspecialidadTexto(texto) {
       const n = normalize(texto).trim();
       if (n.includes("recursos humanos") || n.includes("arh") || n.includes("administracion")) {
         return "ADMINISTRACION DE RECURSOS HUMANOS";
       }
-      if (n.includes("programacion") || n.includes("programación")) {
+      if (n.includes("programacion")) {
         return "PROGRAMACIÓN";
       }
       if (n.includes("alimentos") || n.includes("bebidas") || n.includes("prep")) {
         return "ALIMENTOS Y BEBIDAS";
       }
       return null;
-    }
-
-    function mensajePasoEspecialidad(semestre) {
-      return (
-        `3/6 · Escribe tu especialidad (semestre ${semestre}). Elige una de estas 3 opciones:\n` +
-        "• ADMINISTRACION DE RECURSOS HUMANOS\n" +
-        "• PROGRAMACIÓN\n" +
-        "• ALIMENTOS Y BEBIDAS"
-      );
-    }
-
-    function mensajePaso4() {
-      return "4/6 · Escribe tu nombre completo empezando por apellidos (ej. López García Sofía):";
-    }
-
-    function mensajePaso5() {
-      return "5/6 · Escribe tu número de control. Puedes obtenerlo de tu boleta de calificaciones y consta de 14 dígitos:";
-    }
-
-    function mensajePaso6() {
-      return "6/6 · Escribe tu número de teléfono del alumno. Si el alumno no tuviera número de celular, pon el de algún tutor que esté en contacto con el alumno:";
-    }
-
-    function iniciarCapturaAnexoA() {
-      estadoAnexoA = { activo: true, paso: "sem", datos: {} };
-      addMessage("Te pedire tus datos para ayudarte a llenar tu solicitud de exámen extraordinario", "bot");
-      setTimeout(() => {
-        addMessage(preguntaSemestreEstricto(), "bot");
-      }, 180);
     }
 
     function obtenerRutaPdfPorSemestre(semestre) {
@@ -483,7 +537,7 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
       const resp = await fetch(rutaPdf);
       if (!resp.ok) {
         throw new Error(
-          `No se pudo cargar el PDF (${rutaPdf}, estado ${resp.status}). Verifica que el archivo esté subido en GitHub.`
+          `No se pudo cargar el PDF (${rutaPdf}, estado ${resp.status}). Verifica que el archivo esté en el repositorio.`
         );
       }
       const pdfBytes = await resp.arrayBuffer();
@@ -528,123 +582,170 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
       const div = document.createElement("div");
       div.className = "msg bot";
       div.innerHTML =
-        `¡Listo! Tus datos quedaron listos para ambas mitades del formato (<strong>${archivoDestino}</strong>):<br>` +
-        `• <strong>Semestre / Grupo:</strong> ${datos.sem} · ${datos.grupo}<br>` +
+        `¡Listo! Revisa tus datos (<strong>${archivoDestino}</strong>):<br>` +
+        `• <strong>Semestre / Grupo:</strong> ${datos.sem}° · Grupo ${datos.grupo}<br>` +
         `• <strong>Especialidad:</strong> ${datos.especialidad}<br>` +
-        `• <strong>Nombre (apellidos primero):</strong> ${datos.nombreAlumno}<br>` +
-        `• <strong>No. de control / Teléfono:</strong> ${datos.numControl} · ${datos.telefono}<br>` +
-        `<button type="button" class="print-btn" id="btnDescargarPdfAnexoA">Descargar PDF requisitado</button>`;
-      chatMessages.appendChild(div);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+        `• <strong>Nombre:</strong> ${datos.nombreAlumno}<br>` +
+        `• <strong>No. de control:</strong> ${datos.numControl}<br>` +
+        `• <strong>Teléfono:</strong> ${datos.telefono}`;
 
-      document.getElementById("btnDescargarPdfAnexoA").addEventListener("click", async (e) => {
-        const btn = e.currentTarget;
-        btn.disabled = true;
-        btn.textContent = "Generando PDF...";
+      const acciones = document.createElement("div");
+      acciones.className = "option-group";
+
+      const btnDescarga = document.createElement("button");
+      btnDescarga.type = "button";
+      btnDescarga.className = "print-btn";
+      btnDescarga.textContent = "Descargar PDF requisitado";
+      btnDescarga.addEventListener("click", async () => {
+        btnDescarga.disabled = true;
+        btnDescarga.textContent = "Generando PDF...";
         try {
           await generarYDescargarPdfAnexoA(ultimoDatosPdf);
-          addMessage("Se descargó tu PDF del Anexo A con ambas partes requisitadas.", "bot");
+          addMessage("Se descargó tu Anexo A. Recuerda imprimirlo y dejar en blanco docente, fecha y horario.", "bot");
         } catch (err) {
-          addMessage(`Ocurrió un problema al generar el PDF: ${err.message}`, "bot");
+          addMessage(`No se pudo generar el PDF: ${err.message}`, "bot");
         } finally {
-          btn.disabled = false;
-          btn.textContent = "Descargar PDF requisitado";
+          btnDescarga.disabled = false;
+          btnDescarga.textContent = "Descargar PDF requisitado";
         }
       });
+
+      const btnCorregir = document.createElement("button");
+      btnCorregir.type = "button";
+      btnCorregir.className = "opt-btn secondary";
+      btnCorregir.textContent = "Corregir datos";
+      btnCorregir.addEventListener("click", () => iniciarCapturaAnexoA());
+
+      acciones.appendChild(btnDescarga);
+      acciones.appendChild(btnCorregir);
+      div.appendChild(acciones);
+
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
-    const _handleUserQueryOriginal = handleUserQuery;
-    handleUserQuery = function (text) {
+    function getReply(query) {
+      const q = normalize(query);
+      let bestMatch = null;
+      let bestScore = 0;
+
+      for (const item of KNOWLEDGE_BASE) {
+        let score = 0;
+        for (const kw of item.keywords) {
+          if (q.includes(normalize(kw))) score++;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestMatch = item;
+        }
+      }
+
+      if (bestMatch && bestScore > 0) {
+        return bestMatch.answer;
+      }
+
+      return (
+        "Toca cualquiera de los botones de arriba para ir directo:\n" +
+        "• 1️⃣ Materias NA / NP y materias excluidas\n" +
+        "• 2️⃣ Pago en banco (17 dic)\n" +
+        "• 3️⃣ Llenar Anexo A (PDF)\n" +
+        "• 4️⃣ Qué llevo y horarios (18 dic)\n" +
+        "• Aclaración de dudas (17 dic)"
+      );
+    }
+
+    function handleUserQuery(text) {
       const clean = text.trim();
       if (!clean) return;
+
+      const norm = normalize(clean);
+      if (estadoAnexoA.activo && (norm === "cancelar" || norm === "salir")) {
+        addMessage(clean, "user");
+        cancelarCapturaAnexoA();
+        return;
+      }
 
       if (estadoAnexoA.activo) {
         addMessage(clean, "user");
 
         if (estadoAnexoA.paso === "sem") {
-          const semValido = interpretarSemestreEstricto(clean);
-          if (!semValido) {
-            setTimeout(() => {
-              addMessage(preguntaSemestreEstricto(), "bot");
-            }, 180);
-            return;
-          }
-          estadoAnexoA.datos.sem = semValido;
-          estadoAnexoA.paso = "grupo";
-          setTimeout(() => addMessage("2/6 · Escribe tu grupo:", "bot"), 180);
-          return;
-        }
-
-        if (estadoAnexoA.paso === "grupo") {
-          estadoAnexoA.datos.grupo = clean.toUpperCase();
-          if (estadoAnexoA.datos.sem === "1") {
-            estadoAnexoA.datos.especialidad = "COMPONENTE DE FORMACIÓN FUNDAMENTAL";
-            estadoAnexoA.paso = "nombre";
-            setTimeout(() => {
-              addMessage(
-                "3/6 · Por ser de primer semestre, se asigna automáticamente: COMPONENTE DE FORMACIÓN FUNDAMENTAL.",
-                "bot"
-              );
-              setTimeout(() => addMessage(mensajePaso4(), "bot"), 180);
-            }, 180);
+          if (clean === "1" || clean === "3" || clean === "5") {
+            estadoAnexoA.datos.sem = clean;
+            if (clean === "1") {
+              estadoAnexoA.datos.especialidad = "COMPONENTE DE FORMACIÓN FUNDAMENTAL";
+              mostrarPasoGrupo("1", "COMPONENTE DE FORMACIÓN FUNDAMENTAL");
+            } else {
+              seleccionarSemestre(clean);
+            }
           } else {
-            estadoAnexoA.paso = "especialidad";
-            setTimeout(() => addMessage(mensajePasoEspecialidad(estadoAnexoA.datos.sem), "bot"), 180);
+            mostrarPasoSemestre();
           }
           return;
         }
 
         if (estadoAnexoA.paso === "especialidad") {
-          const espValida = interpretarEspecialidad(clean);
-          if (!espValida) {
-            setTimeout(() => {
-              addMessage(
-                `Opción no válida. ${mensajePasoEspecialidad(estadoAnexoA.datos.sem)}`,
-                "bot"
-              );
-            }, 180);
+          const esp = interpretarEspecialidadTexto(clean);
+          if (!esp) {
+            addMessage("Elige ARH, Programación o Alimentos y Bebidas:", "bot");
             return;
           }
-          estadoAnexoA.datos.especialidad = espValida;
+          estadoAnexoA.datos.especialidad = esp;
+          mostrarPasoGrupo(estadoAnexoA.datos.sem, esp);
+          return;
+        }
+
+        if (estadoAnexoA.paso === "grupo") {
+          const g = clean.replace(/^grupo\s*/i, "").trim().toUpperCase();
+          if (!g) {
+            mostrarPasoGrupo(estadoAnexoA.datos.sem, estadoAnexoA.datos.especialidad);
+            return;
+          }
+          estadoAnexoA.datos.grupo = g;
           estadoAnexoA.paso = "nombre";
-          setTimeout(() => addMessage(mensajePaso4(), "bot"), 180);
+          addMessage("Escribe tu nombre completo empezando por apellidos (ej. LÓPEZ GARCÍA SOFÍA):", "bot");
           return;
         }
 
         if (estadoAnexoA.paso === "nombre") {
-          estadoAnexoA.datos.nombreAlumno = clean;
+          if (clean.length < 4) {
+            addMessage("Escribe tu nombre completo empezando por apellidos:", "bot");
+            return;
+          }
+          estadoAnexoA.datos.nombreAlumno = clean.toUpperCase();
           estadoAnexoA.paso = "control";
-          setTimeout(() => addMessage(mensajePaso5(), "bot"), 180);
+          addMessage("Escribe tu número de control de 14 dígitos (viene en tu boleta):", "bot");
           return;
         }
 
         if (estadoAnexoA.paso === "control") {
           const soloDigitos = clean.replace(/\D+/g, "");
           if (soloDigitos.length !== 14) {
-            setTimeout(() => {
-              addMessage(
-                "El número de control está incompleto, intenta otra vez. Recuerda que puedes obtenerlo de tu boleta de calificaciones y consta de 14 dígitos:",
-                "bot"
-              );
-            }, 180);
+            addMessage(
+              `Faltan o sobran dígitos (ingresaste ${soloDigitos.length}). Tu número de control tiene exactamente 14 dígitos:`,
+              "bot"
+            );
             return;
           }
           estadoAnexoA.datos.numControl = soloDigitos;
           estadoAnexoA.paso = "telefono";
-          setTimeout(() => addMessage(mensajePaso6(), "bot"), 180);
+          addMessage("Escribe tu teléfono a 10 dígitos (o el de tu mamá, papá o tutor):", "bot");
           return;
         }
 
         if (estadoAnexoA.paso === "telefono") {
-          estadoAnexoA.datos.telefono = clean;
+          const telDigitos = clean.replace(/\D+/g, "");
+          if (telDigitos.length !== 10) {
+            addMessage("Escribe un número de teléfono válido a 10 dígitos:", "bot");
+            return;
+          }
+          estadoAnexoA.datos.telefono = telDigitos;
           const completados = { ...estadoAnexoA.datos };
           estadoAnexoA = { activo: false, paso: null, datos: {} };
-          setTimeout(() => mostrarBotonDescargaPdf(completados), 180);
+          setTimeout(() => mostrarBotonDescargaPdf(completados), 160);
           return;
         }
       }
 
-      const norm = normalize(clean);
       if (
         norm.includes("generar anexo") ||
         norm.includes("llenar anexo") ||
@@ -652,23 +753,27 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
         norm.includes("descargar anexo")
       ) {
         addMessage(clean, "user");
-        setTimeout(() => iniciarCapturaAnexoA(), 180);
+        setTimeout(() => iniciarCapturaAnexoA(), 160);
         return;
       }
 
-      _handleUserQueryOriginal(clean);
-    };
-    // --- FIN FLUJO ANEXO A ---
+      addMessage(clean, "user");
+      setTimeout(() => addMessage(getReply(clean), "bot"), 160);
+    }
 
     slotSelect.addEventListener("change", () => {
       if (!slotSelect.value) return;
       addMessage(`Mi turno: ${slotSelect.value}`, "user");
       setTimeout(() => {
         addMessage(
-          `⏰ Tu programación asignada es:\n${slotSelect.value}\n\nRecuerda: realiza tu pago en Bancomer o Banamex el 17 de diciembre tras recibir tu boleta y acude el viernes 18 de diciembre con uniforme completo, credencial, comprobante de pago (Contraloría), Anexo A y boleta original (Control Escolar).`,
+          `⏰ Tu turno del viernes 18/DIC/2026:\n${slotSelect.value}\n\n` +
+          `Lleva ese día:\n` +
+          `• Uniforme completo y credencial\n` +
+          `• Comprobante de pago del 17 de dic (Contraloría)\n` +
+          `• Anexo A requisitado + boleta original (Control Escolar)`,
           "bot"
         );
-      }, 180);
+      }, 160);
     });
 
     chatForm.addEventListener("submit", (e) => {
@@ -685,7 +790,7 @@ Presentarse en la Oficina de Control Escolar el 17 de diciembre de 2026 DESPUÉS
     });
 
     addMessage(
-      "¡Hola! Soy el asistente de Servicios Escolares del CBTis 265 para el trámite de Exámenes Extraordinarios (Semestre Agosto 2026 – Enero 2027). El pago es el 17 de diciembre tras recibir tu boleta y el trámite es el viernes 18 de diciembre. ¿En qué te ayudo?",
+      "¡Hola! Soy el asistente de Servicios Escolares del CBTis 265 para extraordinarios (Ago 2026 – Ene 2027). Pago: 17 de diciembre · Trámite: viernes 18 de diciembre. Toca un botón o escribe tu duda.",
       "bot"
     );
   </script>
