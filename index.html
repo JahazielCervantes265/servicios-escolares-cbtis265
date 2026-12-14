@@ -228,4 +228,865 @@
       <select id="slotSelect" aria-label="Selecciona tu semestre, especialidad y grupo">
         <option value="">Elige tu semestre / especialidad / grupo...</option>
         <option value="1° | ARH | Grupos A, B, C — Viernes 18/DIC/2026 a las 7:30 am">1° · ARH (A, B, C) — 7:30 am</option>
-        <option value
+        <option value="1° | Programación | Grupos D, E — Viernes 18/DIC/2026 a las 7:50 am">1° · Programación (D, E) — 7:50 am</option>
+        <option value="1° | Prep. de Alim. y Beb. | Grupos F, G — Viernes 18/DIC/2026 a las 8:10 am">1° · Prep. de Alim. y Beb. (F, G) — 8:10 am</option>
+        <option value="3° | ARH | Grupos A, B, C — Viernes 18/DIC/2026 a las 8:30 am">3° · ARH (A, B, C) — 8:30 am</option>
+        <option value="3° | Programación | Grupos A, B — Viernes 18/DIC/2026 a las 8:50 am">3° · Programación (A, B) — 8:50 am</option>
+        <option value="3° | Prep. de Alim. y Beb. | Grupos A, B — Viernes 18/DIC/2026 a las 9:10 am">3° · Prep. de Alim. y Beb. (A, B) — 9:10 am</option>
+        <option value="5° | ARH | Grupos A, B, C — Viernes 18/DIC/2026 a las 9:30 am">5° · ARH (A, B, C) — 9:30 am</option>
+        <option value="5° | Programación | Grupos A, B — Viernes 18/DIC/2026 a las 9:50 am">5° · Programación (A, B) — 9:50 am</option>
+        <option value="5° | Prep. de Alim. y Beb. | Grupos A, B — Viernes 18/DIC/2026 a las 10:10 am">5° · Prep. de Alim. y Beb. (A, B) — 10:10 am</option>
+      </select>
+    </div>
+
+    <div class="quick-topics" id="quickTopics">
+      <button class="chip" data-q="materias NA o NP y limite de 3">1️⃣ Materias NA / NP</button>
+      <button class="chip" data-q="pago e5cinco en bancomer o banamex antes de las 11">2️⃣ Pago en banco (17 dic)</button>
+      <button class="chip" data-q="llenar anexo a">3️⃣ Llenar Anexo A (PDF)</button>
+      <button class="chip" data-q="documentos solicitud anexo a boleta contraloria horarios 18 diciembre">4️⃣ Requisitos para TRÁMITE DE EXTRAORDINARIOS y HORARIOS (18 dic)</button>
+      <button class="chip" data-q="que es el anexo a">5️⃣ ¿Qué es el Anexo A?</button>
+      <button class="chip" data-q="aclaracion de dudas 17 de diciembre">6️⃣ Aclaración de dudas</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <form class="chat-input" id="chatForm">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Escribe tu duda o toca un botón arriba..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <script>
+    const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbyi2-YZBwQSiXqzKMKPK-76oBojTSqj_r5I67TGfB1BvC0HUsqlkmre8dhrsptzrziiKQ/exec";
+    const MAX_MATERIAS = 3;
+
+    const AVISO_MATERIAS_EXCLUIDAS =
+`[ROJO]⚠️ NO SE PRESENTA NI SE PAGA EXTRAORDINARIO EN:
+- FORMACIÓN SOCIOEMOCIONAL
+- SUBMÓDULOS PROFESIONALES DE LA ESPECIALIDAD
+¡No las incluyas en tu pago! El banco no devuelve dinero por pagos indebidos.[/ROJO]`;
+
+    const KNOWLEDGE_BASE = [
+      {
+        keywords: ["na", "np", "recursamiento", "cuantas", "materias", "asignaturas", "5", "cinco", "3", "tres", "limite"],
+        answer:
+`📌 Materias permitidas (NA vs NP):
+- Puedes pedir 1, 2 o 3 extraordinarios de materias con NA de este semestre.
+- Las materias con NP van a Recursamiento Semestral (no a extraordinario).
+- Si tienes 5 o más reprobadas, ve a Control Escolar ANTES de pagar.
+
+${AVISO_MATERIAS_EXCLUIDAS}`
+      },
+      {
+        keywords: ["pago", "e5cinco", "e5", "banco", "bancomer", "banamex", "hoja de ayuda", "17", "11:00", "11"],
+        answer:
+`💳 Pago en banco (miércoles 17 de diciembre de 2026):
+${AVISO_MATERIAS_EXCLUIDAS}
+Para las demás asignaturas con NA:
+1. Entra a: http://www.sep.gob.mx/work/appsite/e5_ene12/dpa/hojaayuda.html?institucion=dgeti
+2. Elige "Persona Física" y anota CURP, nombre y apellidos.
+3. Elige "Exámenes extraordinarios por materia en educación media superior".
+4. Pon 1, 2 o 3 materias, pulsa "TOTAL A PAGAR" e imprime tu Hoja de Ayuda.
+5. Paga el mismo 17 de diciembre en Bancomer o Banamex (de preferencia antes de las 11:00 am).`
+      },
+      {
+        keywords: ["anexo a", "anexo", "solicitud", "formato", "whatsapp", "requisitar", "digital", "lapicero", "tableros"],
+        answer:
+`📝 ¿Qué es el Anexo A?
+Es tu Solicitud de Examen Extraordinario.
+- Selecciona aquí tus datos, hasta 3 materias, aplicador y horario; descarga el PDF e imprímelo.
+- También se compartió en el grupo de WhatsApp de tu grupo.
+- Pulsa el botón 3️⃣ Llenar Anexo A (PDF) para llenarlo paso a paso.`
+      },
+      {
+        keywords: ["fecha", "fechas", "17", "18", "viernes", "diciembre", "cuando", "orden", "boleta", "documentos", "contraloria", "uniforme", "credencial", "horario", "horarios", "todos"],
+        answer:
+`🗓️ Fechas, requisitos y horarios:
+- 17 de diciembre: Recibes tu boleta original y pagas en el banco el mismo día.
+- Viernes 18 de diciembre: Trámite con uniforme completo y credencial:
+  – Contraloría: Comprobante de pago del 17 de dic.
+  – Control Escolar: Anexo A requisitado + boleta original.
+
+⏰ Horarios del viernes 18/DIC/2026:
+- 1° · ARH (A, B, C): 7:30 am
+- 1° · Programación (D, E): 7:50 am
+- 1° · Prep. de Alim. y Beb. (F, G): 8:10 am
+- 3° · ARH (A, B, C): 8:30 am
+- 3° · Programación (A, B): 8:50 am
+- 3° · Prep. de Alim. y Beb. (A, B): 9:10 am
+- 5° · ARH (A, B, C): 9:30 am
+- 5° · Programación (A, B): 9:50 am
+- 5° · Prep. de Alim. y Beb. (A, B): 10:10 am`
+      },
+      {
+        keywords: ["duda", "dudas", "aclaracion", "17", "diciembre", "boletas", "7:30", "8:30", "control escolar"],
+        answer:
+`ℹ️ Aclaración de dudas:
+Acude a Control Escolar el 17 de diciembre de 2026, de 7:30 am a 8:30 am (después de recibir tu boleta).`
+      }
+    ];
+
+    const GRUPOS_POR_CONFIG = {
+      "1": {
+        "COMPONENTE DE FORMACIÓN FUNDAMENTAL": ["A", "B", "C", "D", "E", "F", "G"]
+      },
+      "3": {
+        "ADMINISTRACION DE RECURSOS HUMANOS": ["A", "B", "C"],
+        "PROGRAMACIÓN": ["A", "B"],
+        "ALIMENTOS Y BEBIDAS": ["A", "B"]
+      },
+      "5": {
+        "ADMINISTRACION DE RECURSOS HUMANOS": ["A", "B", "C"],
+        "PROGRAMACIÓN": ["A", "B"],
+        "ALIMENTOS Y BEBIDAS": ["A", "B"]
+      }
+    };
+
+    const RUTAS_PDF_POR_SEMESTRE = {
+      "1": "./anexo-a-1ero-docentesymaterias.pdf",
+      "3": "./anexo-a-3ero-docentesymaterias.pdf",
+      "5": "./anexo-a-5to-docentesymaterias.pdf"
+    };
+
+    const MAPA_CAMPOS_PDF = {
+      sem: ["SEM", "SEM_2"],
+      grupo: ["GRUPO", "GRUPO_2"],
+      especialidad: ["ESPECIALIDAD", "ESPECIALIDAD_2"],
+      nombreAlumno: ["NOMBRE DEL ALUMNOA", "NOMBRE DEL ALUMNOA_2"],
+      numControl: ["NUM DE CONTROL", "NUM DE CONTROL_2"],
+      telefono: ["NUM DE TEL DEL ALUMNO", "NUM DE TEL DEL ALUMNO_2"]
+    };
+
+    const PROGRAMACION_POR_SEMESTRE = {
+      "1": [
+        {
+          id: "1_mat1",
+          boton: "Pensamiento Matemático I",
+          asignaturaPdf: "PENSAMIENTO MATEMÁTICO I",
+          sufijoCampo: "PENSAMIENTO MATEMÁTICO I",
+          opciones: [
+            { aplicador: "ING. DULCE MARÍA MATÍAS MONTERO", dia: "11 DE ENE.", horas: ["07:00 A 09:00"] }
+          ]
+        },
+        {
+          id: "1_cneyt1",
+          boton: "Ciencias Naturales, Exp. y Tec. I",
+          asignaturaPdf: "CNEYT I: CIENCIAS NATURALES, EXPERIMENTALES Y TECNOLOGÍA I",
+          sufijoCampo: "CIENCIAS NATURALES EXPERIMENTALES Y TECNOLOGÍA I",
+          opciones: [
+            { aplicador: "M.D. KARINA LISSET FABIÁN MARTÍNEZ", dia: "11 DE ENE.", horas: ["09:30 A 11:30"] },
+            { aplicador: "Q.B. VERÓNICA BAUTISTA MÉNDEZ", dia: "11 DE ENE.", horas: ["09:30 A 11:30"] },
+            { aplicador: "LN. DIANA LILIBETH SAUCEDO RAMOS", dia: "11 DE ENE.", horas: ["09:30 A 11:30"] },
+            { aplicador: "MCIQ. YARELY DE JESÚS AGUILAR MONTOR", dia: "11 DE ENE.", horas: ["09:30 A 11:30"] }
+          ]
+        },
+        {
+          id: "1_ing1",
+          boton: "Inglés I",
+          asignaturaPdf: "ING I: INGLÉS I",
+          sufijoCampo: "INGLÉS I",
+          opciones: [
+            { aplicador: "LIC. JAIME ORTIZ ZARATE", dia: "11 DE ENE.", horas: ["11:30 A 13:30"] },
+            { aplicador: "L.L.E. CARLOS VÁSQUEZ LOPÉZ", dia: "11 DE ENE.", horas: ["11:30 A 13:30"] }
+          ]
+        },
+        {
+          id: "1_cd1",
+          boton: "Cultura Digital I",
+          asignaturaPdf: "CD I: CULTURA DIGITAL I",
+          sufijoCampo: "CULTURA DIGITAL I",
+          opciones: [
+            { aplicador: "MBA. DULCE CONCEPCIÓN MÉNDEZ GÓMEZ", dia: "12 DE ENE.", horas: ["07:00 A 09:00"] }
+          ]
+        },
+        {
+          id: "1_lyc1",
+          boton: "Lengua y Comunicación I",
+          asignaturaPdf: "LYC I: LENGUA Y COMUNICACIÓN I",
+          sufijoCampo: "LENGUA Y COMUNICACIÓN I",
+          opciones: [
+            { aplicador: "M. EN E Y D. HOLGA ORTIZ VALERA", dia: "12 DE ENE.", horas: ["07:00 A 09:00"] },
+            { aplicador: "M. EN C. MOISÉS ANTONIO SANTIAGO RAMOS", dia: "12 DE ENE.", horas: ["07:00 A 09:00"] }
+          ]
+        },
+        {
+          id: "1_hum1",
+          boton: "Pensamiento Filosófico y Humanidades I",
+          asignaturaPdf: "HUM I: PENSAMIENTO FILOSÓFICO Y HUMANIDADES I",
+          sufijoCampo: "PENSAMIENTO FILOSÓFICO Y HUMANIDADES I",
+          opciones: [
+            { aplicador: "LP. NADIA IVET GUZMÁN TRUJILLO", dia: "12 DE ENE.", horas: ["09:30 A 11:30"] }
+          ]
+        },
+        {
+          id: "1_cs1",
+          boton: "Ciencias Sociales I",
+          asignaturaPdf: "CS I: CIENCIAS SOCIALES I",
+          sufijoCampo: "CIENCIAS SOCIALES I",
+          opciones: [
+            { aplicador: "M.E. LUCY HERNÁNDEZ CRUZ", dia: "12 DE ENE.", horas: ["11:30 A 13:30"] },
+            { aplicador: "Q.B. VERÓNICA BAUTISTA MÉNDEZ", dia: "12 DE ENE.", horas: ["11:30 A 13:30"] },
+            { aplicador: "M.A JOSEFINA ISABEL BAUTISTA TORRES", dia: "12 DE ENE.", horas: ["11:30 A 13:30"] }
+          ]
+        }
+      ],
+      "3": [
+        {
+          id: "3_mat3",
+          boton: "Pensamiento Matemático III",
+          asignaturaPdf: "PENSAMIENTO MATEMÁTICO III",
+          sufijoCampo: "PENSAMIENTO MATEMÁTICO III",
+          opciones: [
+            { aplicador: "ING. ALDO CASTRO REYES", dia: "11 DE ENE.", horas: ["07:00 A 09:00"] }
+          ]
+        },
+        {
+          id: "3_cneyt3",
+          boton: "Ciencias Naturales, Exp. y Tec. III",
+          asignaturaPdf: "CIENCIAS NATURALES, EXPERIMENTALES Y TECNOLOGÍA III",
+          sufijoCampo: "CIENCIAS NATURALES EXPERIMENTALES Y TECNOLOGÍA III",
+          opciones: [
+            { aplicador: "M.D. KARINA LISSET FABIAN MARTÍNEZ", dia: "11 DE ENE.", horas: ["09:30 A 11:30"] },
+            { aplicador: "MVZ.ALFONSO FLORES COELLO", dia: "11 DE ENE.", horas: ["09:30 A 11:30"] }
+          ]
+        },
+        {
+          id: "3_ing3",
+          boton: "Inglés III",
+          asignaturaPdf: "ING III: INGLÉS III",
+          sufijoCampo: "INGLÉS III",
+          opciones: [
+            { aplicador: "L.E.I. CONCEPCION LÓPEZ LÓPEZ", dia: "11 DE ENE.", horas: ["11:30 A 13:30"] },
+            { aplicador: "L.L.E. CARLOS VÁSQUEZ LOPÉZ", dia: "11 DE ENE.", horas: ["11:30 A 13:30"] }
+          ]
+        },
+        {
+          id: "3_lyc3",
+          boton: "Lengua y Comunicación III",
+          asignaturaPdf: "LYC III: LENGUA Y COMUNICACIÓN III",
+          sufijoCampo: "LENGUA Y COMUNICACIÓN III",
+          opciones: [
+            { aplicador: "M.E ESTEFANIA SILVA MIJANGOS", dia: "12 DE ENE.", horas: ["07:00 A 09:00"] },
+            { aplicador: "M. EN C. MOISÉS ANTONIO SANTIAGO RAMOS", dia: "12 DE ENE", horas: ["09:30 A 11:30"] }
+          ]
+        },
+        {
+          id: "3_hum2",
+          boton: "Pensamiento Filosófico y Humanidades II",
+          asignaturaPdf: "PENSAMIENTO FILOSÓFICO Y HUMANIDADES II",
+          sufijoCampo: "PENSAMIENTO FILOSÓFICO Y HUMANIDADES II",
+          opciones: [
+            { aplicador: "M.E. LUCY HERNÁNDEZ CRUZ", dia: "12 DE ENE.", horas: ["09:30 A 11:30"] },
+            { aplicador: "M. EN E. Y D. HABIBE JIMÉNEZ TURCOTT", dia: "12 DE ENE.", horas: ["09:30 A 11:30"] }
+          ]
+        }
+      ],
+      "5": [
+        {
+          id: "5_tsm2",
+          boton: "Temas Selectos de Matemáticas II",
+          asignaturaPdf: "TEMAS SELECTOS DE MATEMÁTICAS II",
+          sufijoCampo: "TEMAS SELECTOS DE MATEMÁTICAS II",
+          opciones: [
+            { aplicador: "ING. MARTIN NICOLÁS ZAMORA MARTÍNEZ", dia: "11 DE ENE.", horas: ["07:00 A 09:00"] },
+            { aplicador: "M EN C. CENTEOTL VERÓNICA BENÍTEZ MARÍN", dia: "11 DE ENE..", horas: ["07:00 A 09:00"] }
+          ]
+        },
+        {
+          id: "5_epvd",
+          boton: "La Energía en los Procesos de la Vida Diaria",
+          asignaturaPdf: "EPVD: LA ENERGÍA EN LOS PROCESOS DE LA VIDA DIARIA",
+          sufijoCampo: "LA ENERGÍA EN LOS PROCESOS DE LA VIDA DIARIA",
+          opciones: [
+            { aplicador: "M. EN C. OCTAVIO JAHAZIEL CERVANTES NIÑO", dia: "11 DE ENE.", horas: ["09:30 A 11:30"] },
+            { aplicador: "M EN C. CENTEOTL VERÓNICA BENÍTEZ MARÍN", dia: "11 DE ENE.", horas: ["09:30 A 11:30"] },
+            { aplicador: "LN. DIANA LILIBETH SAUCEDO RAMOS", dia: "11 DE ENE.", horas: ["11:30 A 13:30"] }
+          ]
+        },
+        {
+          id: "5_ing5",
+          boton: "Inglés V",
+          asignaturaPdf: "INGLÉS V",
+          sufijoCampo: "INGLÉS V",
+          opciones: [
+            { aplicador: "LAET. TIMOTEO HERNÁNDEZ GARCÍA", dia: "11 DE ENE.", horas: ["11:30 A 13:30"] }
+          ]
+        },
+        {
+          id: "5_ch2",
+          boton: "Conciencia Histórica II",
+          asignaturaPdf: "CH II: CONCIENCIA HISTÓRICA II",
+          sufijoCampo: "CONCIENCIA HISTÓRICA II",
+          opciones: [
+            { aplicador: "Q.B. VERÓNICA BAUTISTA MÉNDEZ", dia: "12 DE ENE.", horas: ["07:00 A 09:00"] }
+          ]
+        },
+        {
+          id: "5_apad",
+          boton: "Aplicaciones de la Administración",
+          asignaturaPdf: "APAD: APLICACIONES DE LA ADMINISTRACIÓN",
+          sufijoCampo: "APLICACIONES DE LA ADMINISTRACIÓN",
+          opciones: [
+            { aplicador: "M.A. NADIA HERNÁNDEZ CRUZ", dia: "12 DE ENE.", horas: ["09:30 A 11:30"] },
+            { aplicador: "LCP. MARÍA EUGENIA ISABEL CANSECO CORTES", dia: "12 DE ENE.", horas: ["09:30 A 11:30"] }
+          ]
+        }
+      ]
+    };
+
+    const chatMessages = document.getElementById("chatMessages");
+    const chatForm = document.getElementById("chatForm");
+    const userInput = document.getElementById("userInput");
+    const quickTopics = document.getElementById("quickTopics");
+    const slotSelect = document.getElementById("slotSelect");
+
+    let estadoAnexoA = {
+      activo: false,
+      paso: null,
+      datos: {},
+      materiaPendiente: null,
+      opcionAplicadorPendiente: null
+    };
+    let ultimoDatosPdf = null;
+
+    function normalize(text) {
+      return text
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function linkifyText(text) {
+      return text.replace(
+        /(https?:\/\/[^\s<]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer" onclick="return confirmarSalidaE5(event, this.href);">$1</a>'
+      );
+    }
+
+    function confirmarSalidaE5(event, url) {
+      const avanzar = confirm(
+        "Vas a abrir la página externa de e5cinco para generar tu Hoja de Ayuda.\n\n¿Deseas continuar?"
+      );
+      if (!avanzar) {
+        event.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
+    function addMessage(text, sender, opciones = null) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      if (sender === "bot") {
+        const safeHtml = text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\[ROJO\]([\s\S]*?)\[\/ROJO\]/g, '<span class="alert-red">$1</span>')
+          .replace(/\n/g, "<br>");
+        div.innerHTML = linkifyText(safeHtml);
+
+        if (Array.isArray(opciones) && opciones.length > 0) {
+          const wrap = document.createElement("div");
+          wrap.className = "option-group";
+          opciones.forEach((op) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `opt-btn ${op.secondary ? "secondary" : ""}`;
+            btn.textContent = op.label;
+            btn.addEventListener("click", op.onClick);
+            wrap.appendChild(btn);
+          });
+          div.appendChild(wrap);
+        }
+      } else {
+        div.textContent = text;
+      }
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function cancelarCapturaAnexoA(motivo = "Llenado cancelado. ¿En qué más te ayudo?") {
+      estadoAnexoA = {
+        activo: false,
+        paso: null,
+        datos: {},
+        materiaPendiente: null,
+        opcionAplicadorPendiente: null
+      };
+      addMessage(motivo, "bot");
+    }
+
+    function mostrarPasoSemestre() {
+      estadoAnexoA.paso = "sem";
+      addMessage(
+        "Paso 1 · Toca tu semestre:",
+        "bot",
+        [
+          { label: "1° Semestre", onClick: () => seleccionarSemestre("1") },
+          { label: "3° Semestre", onClick: () => seleccionarSemestre("3") },
+          { label: "5° Semestre", onClick: () => seleccionarSemestre("5") },
+          { label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() }
+        ]
+      );
+    }
+
+    function seleccionarSemestre(sem) {
+      addMessage(`${sem}° Semestre`, "user");
+      estadoAnexoA.datos.sem = sem;
+      estadoAnexoA.datos.materias = [];
+
+      if (sem === "1") {
+        estadoAnexoA.datos.especialidad = "COMPONENTE DE FORMACIÓN FUNDAMENTAL";
+        mostrarPasoGrupo("1", "COMPONENTE DE FORMACIÓN FUNDAMENTAL");
+      } else {
+        estadoAnexoA.paso = "especialidad";
+        addMessage(
+          `Paso 2 · Toca tu especialidad (${sem}° semestre):`,
+          "bot",
+          [
+            {
+              label: "ARH",
+              onClick: () => seleccionarEspecialidad("ADMINISTRACION DE RECURSOS HUMANOS", "ARH")
+            },
+            {
+              label: "Programación",
+              onClick: () => seleccionarEspecialidad("PROGRAMACIÓN", "Programación")
+            },
+            {
+              label: "Alimentos y Bebidas",
+              onClick: () => seleccionarEspecialidad("ALIMENTOS Y BEBIDAS", "Alimentos y Bebidas")
+            },
+            { label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() }
+          ]
+        );
+      }
+    }
+
+    function seleccionarEspecialidad(valorOficial, etiquetaVisible) {
+      addMessage(etiquetaVisible, "user");
+      estadoAnexoA.datos.especialidad = valorOficial;
+      mostrarPasoGrupo(estadoAnexoA.datos.sem, valorOficial);
+    }
+
+    function mostrarPasoGrupo(sem, especialidad) {
+      estadoAnexoA.paso = "grupo";
+      const grupos = (GRUPOS_POR_CONFIG[sem] && GRUPOS_POR_CONFIG[sem][especialidad]) || ["A", "B", "C", "D", "E", "F", "G"];
+      const botones = grupos.map((g) => ({
+        label: `Grupo ${g}`,
+        onClick: () => seleccionarGrupo(g)
+      }));
+      botones.push({ label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() });
+
+      addMessage("Toca tu grupo:", "bot", botones);
+    }
+
+    function seleccionarGrupo(grupo) {
+      addMessage(`Grupo ${grupo}`, "user");
+      estadoAnexoA.datos.grupo = grupo;
+      estadoAnexoA.paso = "nombre";
+      addMessage(
+        "Escribe tu nombre completo empezando por apellidos (ej. LÓPEZ GARCÍA SOFÍA):",
+        "bot",
+        [{ label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() }]
+      );
+    }
+
+    function mostrarSeleccionMateria() {
+      const sem = estadoAnexoA.datos.sem;
+      const seleccionadas = estadoAnexoA.datos.materias || [];
+      const numActual = seleccionadas.length + 1;
+      const idsUsados = new Set(seleccionadas.map((m) => m.id));
+
+      const disponibles = (PROGRAMACION_POR_SEMESTRE[sem] || []).filter((item) => !idsUsados.has(item.id));
+      if (disponibles.length === 0) {
+        finalizarCapturaMaterias();
+        return;
+      }
+
+      estadoAnexoA.paso = "materia";
+      const botones = disponibles.map((mat) => ({
+        label: mat.boton,
+        onClick: () => seleccionarMateria(mat.id)
+      }));
+      if (seleccionadas.length > 0) {
+        botones.push({
+          label: "Terminar con estas materias",
+          onClick: () => finalizarCapturaMaterias()
+        });
+      }
+      botones.push({ label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() });
+
+      addMessage(
+        `Materia ${numActual} de ${MAX_MATERIAS} · Toca la asignatura de ${sem}° semestre:`,
+        "bot",
+        botones
+      );
+    }
+
+    function seleccionarMateria(materiaId) {
+      const sem = estadoAnexoA.datos.sem;
+      const mat = (PROGRAMACION_POR_SEMESTRE[sem] || []).find((m) => m.id === materiaId);
+      if (!mat) return;
+
+      addMessage(mat.boton, "user");
+      estadoAnexoA.materiaPendiente = mat;
+
+      if (mat.opciones.length === 1) {
+        seleccionarAplicador(0, true);
+      } else {
+        mostrarSeleccionAplicador(mat);
+      }
+    }
+
+    function mostrarSeleccionAplicador(mat) {
+      estadoAnexoA.paso = "aplicador";
+      const botones = mat.opciones.map((op, idx) => ({
+        label: `${op.aplicador} (${op.dia} · ${op.horas.join(" / ")})`,
+        onClick: () => seleccionarAplicador(idx, false)
+      }));
+      botones.push({ label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() });
+
+      addMessage(
+        `Toca el aplicador programado para ${mat.boton}:`,
+        "bot",
+        botones
+      );
+    }
+
+    function seleccionarAplicador(idxOpcion, automatico) {
+      const mat = estadoAnexoA.materiaPendiente;
+      if (!mat) return;
+      const op = mat.opciones[idxOpcion];
+      if (!op) return;
+
+      if (!automatico) {
+        addMessage(op.aplicador, "user");
+      }
+
+      estadoAnexoA.opcionAplicadorPendiente = op;
+
+      if (op.horas.length === 1) {
+        registrarMateriaCompleta(mat, op, op.horas[0], automatico);
+      } else {
+        mostrarSeleccionHorario(mat, op);
+      }
+    }
+
+    function mostrarSeleccionHorario(mat, op) {
+      estadoAnexoA.paso = "horario";
+      const botones = op.horas.map((h) => ({
+        label: `${op.dia} · ${h}`,
+        onClick: () => {
+          addMessage(`${op.dia} · ${h}`, "user");
+          registrarMateriaCompleta(mat, op, h, false);
+        }
+      }));
+      botones.push({ label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() });
+
+      addMessage(
+        `Toca el horario para ${mat.boton} con ${op.aplicador}:`,
+        "bot",
+        botones
+      );
+    }
+
+    function registrarMateriaCompleta(mat, op, horaElegida, automatico) {
+      estadoAnexoA.datos.materias.push({
+        id: mat.id,
+        boton: mat.boton,
+        asignaturaPdf: mat.asignaturaPdf,
+        sufijoCampo: mat.sufijoCampo,
+        docente: op.aplicador,
+        fecha: op.dia,
+        horario: horaElegida
+      });
+
+      estadoAnexoA.materiaPendiente = null;
+      estadoAnexoA.opcionAplicadorPendiente = null;
+
+      const total = estadoAnexoA.datos.materias.length;
+      const resumenMat =
+        `${automatico ? "Aplicador asignado: " : ""}<strong>${mat.boton}</strong><br>` +
+        `• Docente: ${op.aplicador}<br>` +
+        `• Fecha: ${op.dia}<br>` +
+        `• Horario: ${horaElegida}`;
+
+      if (total >= MAX_MATERIAS) {
+        addMessage(
+          `Materia ${total} de ${MAX_MATERIAS} registrada:<br>${resumenMat}<br><br>Ya alcanzaste el máximo de ${MAX_MATERIAS} materias.`,
+          "bot"
+        );
+        setTimeout(() => finalizarCapturaMaterias(), 160);
+        return;
+      }
+
+      estadoAnexoA.paso = "continuar_materias";
+      addMessage(
+        `Materia ${total} de ${MAX_MATERIAS} registrada:<br>${resumenMat}`,
+        "bot",
+        [
+          { label: `Agregar otra materia (${total + 1}/${MAX_MATERIAS})`, onClick: () => mostrarSeleccionMateria() },
+          { label: "Continuar al resumen y PDF", onClick: () => finalizarCapturaMaterias() },
+          { label: "Cancelar", secondary: true, onClick: () => cancelarCapturaAnexoA() }
+        ]
+      );
+    }
+
+    function finalizarCapturaMaterias() {
+      const completados = { ...estadoAnexoA.datos };
+      estadoAnexoA = {
+        activo: false,
+        paso: null,
+        datos: {},
+        materiaPendiente: null,
+        opcionAplicadorPendiente: null
+      };
+      setTimeout(() => mostrarBotonDescargaPdf(completados), 160);
+    }
+
+    function iniciarCapturaAnexoA() {
+      estadoAnexoA = {
+        activo: true,
+        paso: "sem",
+        datos: { materias: [] },
+        materiaPendiente: null,
+        opcionAplicadorPendiente: null
+      };
+      addMessage("Vamos a llenar tu Anexo A paso a paso (máximo 3 materias):", "bot");
+      setTimeout(() => mostrarPasoSemestre(), 140);
+    }
+
+    function interpretarEspecialidadTexto(texto) {
+      const n = normalize(texto).trim();
+      if (n.includes("recursos humanos") || n.includes("arh") || n.includes("administracion")) {
+        return "ADMINISTRACION DE RECURSOS HUMANOS";
+      }
+      if (n.includes("programacion")) {
+        return "PROGRAMACIÓN";
+      }
+      if (n.includes("alimentos") || n.includes("bebidas") || n.includes("prep")) {
+        return "ALIMENTOS Y BEBIDAS";
+      }
+      return null;
+    }
+
+    function obtenerRutaPdfPorSemestre(semestre) {
+      return RUTAS_PDF_POR_SEMESTRE[String(semestre)] || "./anexo-a-1ero-docentesymaterias.pdf";
+    }
+
+    function setTextoSeguro(form, nombreCampo, valor) {
+      if (!valor) return;
+      try {
+        const campo = form.getTextField(nombreCampo);
+        campo.setText(String(valor));
+      } catch (e) {
+        console.warn(`Campo no encontrado en el PDF: "${nombreCampo}"`, e);
+      }
+    }
+
+    async function enviarRegistroAGoogleSheets(datos) {
+      if (!URL_GOOGLE_SCRIPT || !URL_GOOGLE_SCRIPT.startsWith("https://script.google.com/")) {
+        return false;
+      }
+      try {
+        await fetch(URL_GOOGLE_SCRIPT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            sem: datos.sem,
+            grupo: datos.grupo,
+            especialidad: datos.especialidad,
+            nombreAlumno: datos.nombreAlumno,
+            numControl: datos.numControl,
+            telefono: datos.telefono,
+            materias: (datos.materias || []).map((m) => ({
+              materia: m.sufijoCampo,
+              docente: m.docente,
+              fecha: m.fecha,
+              horario: m.horario
+            }))
+          })
+        });
+        return true;
+      } catch (err) {
+        console.warn("No se pudo enviar el registro a Google Sheets:", err);
+        return false;
+      }
+    }
+
+    async function generarYDescargarPdfAnexoA(datos) {
+      const rutaPdf = obtenerRutaPdfPorSemestre(datos.sem);
+      const resp = await fetch(rutaPdf);
+      if (!resp.ok) {
+        throw new Error(
+          `No se pudo cargar el PDF (${rutaPdf}, estado ${resp.status}). Verifica que el archivo esté en el repositorio.`
+        );
+      }
+      const pdfBytes = await resp.arrayBuffer();
+      const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
+      const form = pdfDoc.getForm();
+
+      for (const [clave, nombresPdf] of Object.entries(MAPA_CAMPOS_PDF)) {
+        const valor = (datos[clave] || "").trim();
+        for (const nombreCampo of nombresPdf) {
+          setTextoSeguro(form, nombreCampo, valor);
+        }
+      }
+
+      for (const mat of (datos.materias || [])) {
+        const suf = mat.sufijoCampo;
+        setTextoSeguro(form, `DOCENTE${suf}`, mat.docente);
+        setTextoSeguro(form, `DOCENTE${suf}_2`, mat.docente);
+
+        setTextoSeguro(form, `FECHA DEL EXAMEN${suf}`, mat.fecha);
+        setTextoSeguro(form, `FECHA DEL EXAMEN${suf}_2`, mat.fecha);
+
+        setTextoSeguro(form, `HORARIO${suf}`, mat.horario);
+        setTextoSeguro(form, `HORARIO${suf}_2`, mat.horario);
+      }
+
+      form.updateFieldAppearances();
+
+      const bytesFinales = await pdfDoc.save();
+      const blob = new Blob([bytesFinales], { type: "application/pdf" });
+      const urlBlob = URL.createObjectURL(blob);
+
+      const nombreLimpio = (datos.nombreAlumno || "Alumno")
+        .trim()
+        .replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_-]+/g, "_");
+
+      const enlace = document.createElement("a");
+      enlace.href = urlBlob;
+      enlace.download = `Anexo_A_${datos.sem}ero_${nombreLimpio}.pdf`;
+      document.body.appendChild(enlace);
+      enlace.click();
+      enlace.remove();
+
+      setTimeout(() => URL.revokeObjectURL(urlBlob), 3000);
+
+      const enviado = await enviarRegistroAGoogleSheets(datos);
+      return enviado;
+    }
+
+    function mostrarBotonDescargaPdf(datos) {
+      ultimoDatosPdf = { ...datos, materias: [...(datos.materias || [])] };
+      const archivoDestino = obtenerRutaPdfPorSemestre(datos.sem).replace("./", "");
+      const materiasHtml = (datos.materias || []).length
+        ? (datos.materias || [])
+            .map(
+              (m) =>
+                `<br>&nbsp;&nbsp;– <strong>${m.boton}</strong>: ${m.docente} (${m.fecha} · ${m.horario})`
+            )
+            .join("")
+        : "<br>&nbsp;&nbsp;– Ninguna materia seleccionada";
+
+      const div = document.createElement("div");
+      div.className = "msg bot";
+      div.innerHTML =
+        `¡Listo! Revisa tus datos (<strong>${archivoDestino}</strong>):<br>` +
+        `• <strong>Semestre / Grupo:</strong> ${datos.sem}° · Grupo ${datos.grupo}<br>` +
+        `• <strong>Especialidad:</strong> ${datos.especialidad}<br>` +
+        `• <strong>Nombre:</strong> ${datos.nombreAlumno}<br>` +
+        `• <strong>No. de control:</strong> ${datos.numControl}<br>` +
+        `• <strong>Teléfono:</strong> ${datos.telefono}<br>` +
+        `• <strong>Materias (${(datos.materias || []).length}/${MAX_MATERIAS}):</strong>${materiasHtml}`;
+
+      const acciones = document.createElement("div");
+      acciones.className = "option-group";
+
+      const btnDescarga = document.createElement("button");
+      btnDescarga.type = "button";
+      btnDescarga.className = "print-btn";
+      btnDescarga.textContent = "Descargar PDF requisitado";
+      btnDescarga.addEventListener("click", async () => {
+        btnDescarga.disabled = true;
+        btnDescarga.textContent = "Generando PDF...";
+        try {
+          const enviado = await generarYDescargarPdfAnexoA(ultimoDatosPdf);
+          addMessage(
+            enviado
+              ? "Se descargó tu Anexo A y se envió tu registro a la base de datos. Revísalo antes de imprimir."
+              : "Se descargó tu Anexo A. Revísalo antes de imprimir.",
+            "bot"
+          );
+        } catch (err) {
+          addMessage(`No se pudo generar el PDF: ${err.message}`, "bot");
+        } finally {
+          btnDescarga.disabled = false;
+          btnDescarga.textContent = "Descargar PDF requisitado";
+        }
+      });
+
+      const btnCorregir = document.createElement("button");
+      btnCorregir.type = "button";
+      btnCorregir.className = "opt-btn secondary";
+      btnCorregir.textContent = "Corregir datos";
+      btnCorregir.addEventListener("click", () => iniciarCapturaAnexoA());
+
+      acciones.appendChild(btnDescarga);
+      acciones.appendChild(btnCorregir);
+      div.appendChild(acciones);
+
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getReply(query) {
+      const q = normalize(query);
+      let bestMatch = null;
+      let bestScore = 0;
+
+      for (const item of KNOWLEDGE_BASE) {
+        let score = 0;
+        for (const kw of item.keywords) {
+          if (q.includes(normalize(kw))) score++;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestMatch = item;
+        }
+      }
+
+      if (bestMatch && bestScore > 0) {
+        return bestMatch.answer;
+      }
+
+      return (
+        "Toca cualquiera de los botones de arriba para ir directo:\n" +
+        "• 1️⃣ Materias NA / NP y materias excluidas\n" +
+        "• 2️⃣ Pago en banco (17 dic)\n" +
+        "• 3️⃣ Llenar Anexo A (PDF)\n" +
+        "• 4️⃣ Qué llevo y horarios (18 dic)\n" +
+        "• Aclaración de dudas (17 dic)"
+      );
+    }
+
+    function handleUserQuery(text) {
+      const clean = text.trim();
+      if (!clean) return;
+
+      const norm = normalize(clean);
+      if (estadoAnexoA.activo && (norm === "cancelar" || norm === "salir")) {
+        addMessage(clean, "user");
+        cancelarCapturaAnexoA();
+        return;
+      }
+
+      if (estadoAnexoA.activo) {
+        addMessage(clean, "user");
+
+        if (estadoAnexoA.paso === "sem") {
+          if (clean === "1" || clean === "3" || clean === "5") {
+            estadoAnexoA.datos.sem = clean;
+            estadoAnexoA.datos.materias = [];
+            if (clean === "1") {
+              estadoAnexoA.datos.especialidad = "COMPONENTE DE FORMACIÓN FUNDAMENTAL";
+              mostrarPasoGrupo("1", "COMPONENTE DE FOR
