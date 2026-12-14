@@ -262,7 +262,6 @@
   </div>
 
   <script>
-    // PEGA AQUÍ LA URL DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT (Parte 3)
     const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbyi2-YZBwQSiXqzKMKPK-76oBojTSqj_r5I67TGfB1BvC0HUsqlkmre8dhrsptzrziiKQ/exec";
 
     const MAX_MATERIAS = 3;
@@ -505,98 +504,4 @@ Acude a Control Escolar el 17 de diciembre de 2026, de 7:30 am a 8:30 am (despu�
           asignaturaPdf: "EPVD: LA ENERGÍA EN LOS PROCESOS DE LA VIDA DIARIA",
           sufijoCampo: "LA ENERGÍA EN LOS PROCESOS DE LA VIDA DIARIA",
           opciones: [
-            { aplicador: "M. EN C. OCTAVIO JAHAZIEL CERVANTES NIÑO", dia: "11 DE ENE.", horas: ["09:30 A 11:30"] },
-            { aplicador: "M EN C. CENTEOTL VERÓNICA BENÍTEZ MARÍN", dia: "11 DE ENE.", horas: ["09:30 A 11:30"] },
-            { aplicador: "LN. DIANA LILIBETH SAUCEDO RAMOS", dia: "11 DE ENE.", horas: ["11:30 A 13:30"] }
-          ]
-        },
-        {
-          id: "5_ing5",
-          boton: "Inglés V",
-          asignaturaPdf: "INGLÉS V",
-          sufijoCampo: "INGLÉS V",
-          opciones: [
-            { aplicador: "LAET. TIMOTEO HERNÁNDEZ GARCÍA", dia: "11 DE ENE.", horas: ["11:30 A 13:30"] }
-          ]
-        },
-        {
-          id: "5_ch2",
-          boton: "Conciencia Histórica II",
-          asignaturaPdf: "CH II: CONCIENCIA HISTÓRICA II",
-          sufijoCampo: "CONCIENCIA HISTÓRICA II",
-          opciones: [
-            { aplicador: "Q.B. VERÓNICA BAUTISTA MÉNDEZ", dia: "12 DE ENE.", horas: ["07:00 A 09:00"] }
-          ]
-        },
-        {
-          id: "5_apad",
-          boton: "Aplicaciones de la Administración",
-          asignaturaPdf: "APAD: APLICACIONES DE LA ADMINISTRACIÓN",
-          sufijoCampo: "APLICACIONES DE LA ADMINISTRACIÓN",
-          opciones: [
-            { aplicador: "M.A. NADIA HERNÁNDEZ CRUZ", dia: "12 DE ENE.", horas: ["09:30 A 11:30"] },
-            { aplicador: "LCP. MARÍA EUGENIA ISABEL CANSECO CORTES", dia: "12 DE ENE.", horas: ["09:30 A 11:30"] }
-          ]
-        }
-      ]
-    };
-
-    const chatMessages = document.getElementById("chatMessages");
-    const chatForm = document.getElementById("chatForm");
-    const userInput = document.getElementById("userInput");
-    const quickTopics = document.getElementById("quickTopics");
-    const slotSelect = document.getElementById("slotSelect");
-
-    let estadoAnexoA = {
-      activo: false,
-      paso: null,
-      datos: {},
-      materiaPendiente: null,
-      opcionAplicadorPendiente: null
-    };
-    let ultimoDatosPdf = null;
-
-    function normalize(text) {
-      return text
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
-    }
-
-    function linkifyText(text) {
-      return text.replace(
-        /(https?:\/\/[^\s<]+)/g,
-        '<a href="$1" target="_blank" rel="noopener noreferrer" onclick="return confirmarSalidaE5(event, this.href);">$1</a>'
-      );
-    }
-
-    function confirmarSalidaE5(event, url) {
-      const avanzar = confirm(
-        "Vas a abrir la página externa de e5cinco para generar tu Hoja de Ayuda.\n\n¿Deseas continuar?"
-      );
-      if (!avanzar) {
-        event.preventDefault();
-        return false;
-      }
-      return true;
-    }
-
-    function addMessage(text, sender, opciones = null) {
-      const div = document.createElement("div");
-      div.className = `msg ${sender}`;
-      if (sender === "bot") {
-        const safeHtml = text
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/\[ROJO\]([\s\S]*?)\[\/ROJO\]/g, '<span class="alert-red">$1</span>')
-          .replace(/\n/g, "<br>");
-        div.innerHTML = linkifyText(safeHtml);
-
-        if (Array.isArray(opciones) && opciones.length > 0) {
-          const wrap = document.createElement("div");
-          wrap.className = "option-group";
-          opciones.forEach((op) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = `opt-btn
+            { aplicador
