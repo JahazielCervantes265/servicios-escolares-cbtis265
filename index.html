@@ -1089,4 +1089,129 @@ Acude a Control Escolar el 17 de diciembre de 2026, de 7:30 am a 8:30 am (despu�
             estadoAnexoA.datos.materias = [];
             if (clean === "1") {
               estadoAnexoA.datos.especialidad = "COMPONENTE DE FORMACIÓN FUNDAMENTAL";
-              mostrarPasoGrupo("1", "COMPONENTE DE FOR
+              mostrarPasoGrupo("1", "COMPONENTE DE FORMACIÓN FUNDAMENTAL");
+            } else {
+              seleccionarSemestre(clean);
+            }
+          } else {
+            mostrarPasoSemestre();
+          }
+          return;
+        }
+
+        if (estadoAnexoA.paso === "especialidad") {
+          const esp = interpretarEspecialidadTexto(clean);
+          if (!esp) {
+            addMessage("Elige ARH, Programación o Alimentos y Bebidas:", "bot");
+            return;
+          }
+          estadoAnexoA.datos.especialidad = esp;
+          mostrarPasoGrupo(estadoAnexoA.datos.sem, esp);
+          return;
+        }
+
+        if (estadoAnexoA.paso === "grupo") {
+          const g = clean.replace(/^grupo\s*/i, "").trim().toUpperCase();
+          if (!g) {
+            mostrarPasoGrupo(estadoAnexoA.datos.sem, estadoAnexoA.datos.especialidad);
+            return;
+          }
+          estadoAnexoA.datos.grupo = g;
+          estadoAnexoA.paso = "nombre";
+          addMessage("Escribe tu nombre completo empezando por apellidos (ej. LÓPEZ GARCÍA SOFÍA):", "bot");
+          return;
+        }
+
+        if (estadoAnexoA.paso === "nombre") {
+          if (clean.length < 4) {
+            addMessage("Escribe tu nombre completo empezando por apellidos:", "bot");
+            return;
+          }
+          estadoAnexoA.datos.nombreAlumno = clean.toUpperCase();
+          estadoAnexoA.paso = "control";
+          addMessage("Escribe tu número de control de 14 dígitos (viene en tu boleta):", "bot");
+          return;
+        }
+
+        if (estadoAnexoA.paso === "control") {
+          const soloDigitos = clean.replace(/\D+/g, "");
+          if (soloDigitos.length !== 14) {
+            addMessage(
+              `Faltan o sobran dígitos (ingresaste ${soloDigitos.length}). Tu número de control tiene exactamente 14 dígitos:`,
+              "bot"
+            );
+            return;
+          }
+          estadoAnexoA.datos.numControl = soloDigitos;
+          estadoAnexoA.paso = "telefono";
+          addMessage("Escribe tu teléfono a 10 dígitos (o el de tu mamá, papá o tutor):", "bot");
+          return;
+        }
+
+        if (estadoAnexoA.paso === "telefono") {
+          const telDigitos = clean.replace(/\D+/g, "");
+          if (telDigitos.length !== 10) {
+            addMessage("Escribe un número de teléfono válido a 10 dígitos:", "bot");
+            return;
+          }
+          estadoAnexoA.datos.telefono = telDigitos;
+          mostrarSeleccionMateria();
+          return;
+        }
+
+        if (estadoAnexoA.paso === "materia" || estadoAnexoA.paso === "aplicador" || estadoAnexoA.paso === "horario" || estadoAnexoA.paso === "continuar_materias") {
+          addMessage("Usa los botones que aparecen arriba para elegir tu opción (o escribe Cancelar):", "bot");
+          return;
+        }
+      }
+
+      if (
+        norm.includes("generar anexo") ||
+        norm.includes("llenar anexo") ||
+        norm.includes("llenar solicitud") ||
+        norm.includes("descargar anexo")
+      ) {
+        addMessage(clean, "user");
+        setTimeout(() => iniciarCapturaAnexoA(), 160);
+        return;
+      }
+
+      addMessage(clean, "user");
+      setTimeout(() => addMessage(getReply(clean), "bot"), 160);
+    }
+
+    slotSelect.addEventListener("change", () => {
+      if (!slotSelect.value) return;
+      addMessage(`Mi turno: ${slotSelect.value}`, "user");
+      setTimeout(() => {
+        addMessage(
+          `⏰ Tu turno del viernes 18/DIC/2026:\n${slotSelect.value}\n\n` +
+          `Lleva ese día:\n` +
+          `• Uniforme completo y credencial\n` +
+          `• Comprobante de pago del 17 de dic (Contraloría)\n` +
+          `• Anexo A requisitado + boleta original (Control Escolar)`,
+          "bot"
+        );
+      }, 160);
+    });
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleUserQuery(userInput.value);
+      userInput.value = "";
+      userInput.focus();
+    });
+
+    quickTopics.addEventListener("click", (e) => {
+      if (e.target.classList.contains("chip")) {
+        handleUserQuery(e.target.dataset.q);
+      }
+    });
+
+    addMessage(
+      "¡Hola! Soy el asistente de Servicios Escolares del CBTis 265 para extraordinarios (Ago 2026 – Ene 2027). Pago: 17 de diciembre · Trámite: viernes 18 de diciembre. Toca un botón o escribe tu duda.",
+      "bot"
+    );
+  </script>
+</body>
+</html>
