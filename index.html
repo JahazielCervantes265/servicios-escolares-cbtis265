@@ -821,14 +821,14 @@ Acude a Control Escolar el 17 de diciembre de 2026, de 7:30 am a 8:30 am (despu�
 
       const total = estadoAnexoA.datos.materias.length;
       const resumenMat =
-        `${automatico ? "Aplicador asignado: " : ""}<strong>${mat.boton}</strong><br>` +
-        `• Docente: ${op.aplicador}<br>` +
-        `• Fecha: ${op.dia}<br>` +
+        `${automatico ? "Aplicador asignado: " : ""}${mat.boton}\n` +
+        `• Docente: ${op.aplicador}\n` +
+        `• Fecha: ${op.dia}\n` +
         `• Horario: ${horaElegida}`;
 
       if (total >= MAX_MATERIAS) {
         addMessage(
-          `Materia ${total} de ${MAX_MATERIAS} registrada:<br>${resumenMat}<br><br>Ya alcanzaste el máximo de ${MAX_MATERIAS} materias.`,
+          `Materia ${total} de ${MAX_MATERIAS} registrada:\n${resumenMat}\n\nYa alcanzaste el máximo de ${MAX_MATERIAS} materias.`,
           "bot"
         );
         setTimeout(() => finalizarCapturaMaterias(), 160);
@@ -837,7 +837,7 @@ Acude a Control Escolar el 17 de diciembre de 2026, de 7:30 am a 8:30 am (despu�
 
       estadoAnexoA.paso = "continuar_materias";
       addMessage(
-        `Materia ${total} de ${MAX_MATERIAS} registrada:<br>${resumenMat}`,
+        `Materia ${total} de ${MAX_MATERIAS} registrada:\n${resumenMat}`,
         "bot",
         [
           { label: `Agregar otra materia (${total + 1}/${MAX_MATERIAS})`, onClick: () => mostrarSeleccionMateria() },
